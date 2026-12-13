@@ -6,21 +6,15 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('story_genre', function (Blueprint $table) {
-            $table->foreignId('story_id')->constrained('stories')->cascadeOnDelete();
-            $table->foreignId('genre_id')->constrained('genres')->cascadeOnDelete();
-            $table->primary(['story_id','genre_id']);
+            $table->foreignId('story_id')->constrained('stories');
+            $table->foreignId('genre_id')->constrained('genres');
+            $table->primary(['story_id', 'genre_id']);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('story_genre');

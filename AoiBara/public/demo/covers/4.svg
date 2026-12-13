@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+<title>Quán trà trên mây</title>
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#254660"/><stop offset="1" stop-color="#5f9794"/></linearGradient></defs>
+<path fill="url(#g)" d="M0 0h400v600H0z"/>
+<circle cx="200" cy="323" r="124" fill="#fff1be"/>
+<path d="M110 310h150q-5 85-75 85t-75-85M260 315q73-12-11 55M165 288q-23-17 0-37m50 37q-23-17 0-37" fill="none" stroke="#254660" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="#254660" d="M0 420Q90 502 214 476T400 401V600H0Z"/>
+<g text-anchor="middle" fill="#fff"><text x="200" y="110" font-family="Georgia,serif" font-size="32" font-weight="bold">Quán trà trên mây</text><text x="200" y="543" font-family="Arial,sans-serif" font-size="20" letter-spacing="2">Mộc Nhiên</text></g>
+</svg>

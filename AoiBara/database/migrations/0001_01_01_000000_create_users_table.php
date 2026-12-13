@@ -16,9 +16,9 @@ return new class extends Migration
             $table->string('name',100);
             $table->string('email',255)->unique();
             $table->string('password',255);
-            $table->string('role',20);
-            $table->string('avatar',255);
-            $table->string('status',20);
+            $table->string('role', 20)->default('reader');
+            $table->string('avatar', 255)->nullable();
+            $table->string('status', 20)->default('active');
             $table->unsignedBigInteger('coin_balance')->default(0);
             $table->timestamps();
         });

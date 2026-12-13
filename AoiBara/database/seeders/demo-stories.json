@@ -1,0 +1,467 @@
+[
+  {
+    "title": "Ga cuối mùa mưa",
+    "author": "Minh An",
+    "genres": [
+      "Kỳ ảo",
+      "Tình cảm"
+    ],
+    "cover": "demo/covers/1.svg",
+    "chapters": [
+      {
+        "title": "Vé một chiều",
+        "content": "Mi nhặt được tấm vé tàu có in ngày mai. Ga đến là ngôi nhà bà ngoại đã bán từ mười năm trước."
+      },
+      {
+        "title": "Chuyến tàu khuya",
+        "content": "Đúng nửa đêm, một toa tàu màu rêu dừng ngay bên hiên. Người soát vé hỏi Mi có mang theo điều gì muốn nói muộn màng không."
+      },
+      {
+        "title": "Mùi khế chín",
+        "content": "Bà ngồi dưới giàn khế, tay thoăn thoắt đan chiếc khăn còn dang dở. Mi chạy lại, bỗng quên hết những lời đã tập."
+      },
+      {
+        "title": "Một vòng len",
+        "content": "Bà đặt hai que đan vào tay cháu. Họ cùng đan cho đến khi ánh đèn tàu hắt qua hàng rào."
+      },
+      {
+        "title": "Sân ga sáng",
+        "content": "Mi tỉnh dậy ở bến xe quen thuộc. Trên cổ là chiếc khăn có một hàng len vụng về do chính tay cô đan."
+      }
+    ]
+  },
+  {
+    "title": "Thành phố trong chai",
+    "author": "Hải Đăng",
+    "genres": [
+      "Phiêu lưu",
+      "Kỳ ảo"
+    ],
+    "cover": "demo/covers/2.svg",
+    "chapters": [
+      {
+        "title": "Thủy triều",
+        "content": "Sau cơn bão, Nam tìm thấy một cái chai có cả bến cảng tí hon bên trong. Ngoài khơi, mọi ngọn hải đăng cùng tắt."
+      },
+      {
+        "title": "Tín hiệu",
+        "content": "Từ thành phố trong chai, một đốm sáng chớp ba lần. Nam đáp lại bằng đèn pin và nghe tiếng còi tàu."
+      },
+      {
+        "title": "Nút bần",
+        "content": "Khi cậu mở nắp, nước biển trong chai dâng lên. Trên bến cảng nhỏ, người dân hối hả kéo thuyền lên cao."
+      },
+      {
+        "title": "Hải đồ",
+        "content": "Nam nhận ra hình dáng vịnh quê mình trên tấm bản đồ dán ở đáy chai. Cậu xoay chai cho hai đường bờ biển trùng nhau."
+      },
+      {
+        "title": "Trở về",
+        "content": "Một luồng sáng quét ngang mặt biển. Đoàn thuyền mất liên lạc từ đêm qua lần lượt cập bến, còn cái chai chỉ đọng vài hạt muối."
+      }
+    ]
+  },
+  {
+    "title": "Bức thư thứ bảy",
+    "author": "Hạ Lam",
+    "genres": [
+      "Trinh thám",
+      "Học đường"
+    ],
+    "cover": "demo/covers/3.svg",
+    "chapters": [
+      {
+        "title": "Hòm thư",
+        "content": "Sáu ngày liên tiếp, lớp trưởng nhận được những phong thư trống. Phong thứ bảy chứa chìa khóa tủ sách đã mất."
+      },
+      {
+        "title": "Vệt phấn",
+        "content": "Linh rắc bụi phấn lên giấy. Những nét hằn mờ hiện thành dãy số quen thuộc trên gáy sách thư viện."
+      },
+      {
+        "title": "Kệ cuối",
+        "content": "Cuốn sách cuối dãy bị khoét một ô vuông. Bên trong là thẻ mượn mang tên một học sinh đã chuyển trường."
+      },
+      {
+        "title": "Lời nhắn",
+        "content": "Linh gọi số điện thoại ghi trên thẻ. Bạn cũ nhờ cô mở ngăn cuối tủ, nơi cả lớp từng cất hộp kỷ niệm."
+      },
+      {
+        "title": "Ngày họp lớp",
+        "content": "Trong hộp là bảy lá thư viết từ năm đầu cấp. Sáu phong trống là lời mời sáu người bạn viết tiếp câu chuyện của mình."
+      }
+    ]
+  },
+  {
+    "title": "Quán trà trên mây",
+    "author": "Mộc Nhiên",
+    "genres": [
+      "Kỳ ảo",
+      "Hài hước"
+    ],
+    "cover": "demo/covers/4.svg",
+    "chapters": [
+      {
+        "title": "Khai trương",
+        "content": "Ngày đầu bán trà trên đỉnh núi, Bảo chỉ có một vị khách. Đó là đám mây xám đòi uống trà nóng cho đỡ lạnh."
+      },
+      {
+        "title": "Khách quen",
+        "content": "Mây trả tiền bằng một trận mưa. Bảo đặt xô dưới mái hiên và ghi vào sổ khoản thu đầu tiên là mười lít nước."
+      },
+      {
+        "title": "Nắng ghé chơi",
+        "content": "Mặt trời gọi trà đá, ngồi xuống ghế rồi làm tan sạch số đá dự trữ. Bảo đành mời khách ra sau phơi lá trà."
+      },
+      {
+        "title": "Hóa đơn",
+        "content": "Gió cuốn sổ nợ bay xuống làng. Chiều ấy, cả làng kéo lên xem quán nào dám tính tiền thời tiết."
+      },
+      {
+        "title": "Hết chỗ",
+        "content": "Bảo kê thêm bàn ngoài hiên. Từ đó, cứ trời sắp mưa là khách đến đông vì ai cũng muốn biết mây gọi món gì."
+      }
+    ]
+  },
+  {
+    "title": "Tín hiệu từ Sao Mai",
+    "author": "Viễn Du",
+    "genres": [
+      "Khoa học viễn tưởng",
+      "Phiêu lưu"
+    ],
+    "cover": "demo/covers/5.svg",
+    "chapters": [
+      {
+        "title": "Nhiễu sóng",
+        "content": "Trạm quan sát nhận được tiếng huýt sáo giữa nền nhiễu. Vy nhận ra giai điệu cha từng dạy trước chuyến bay cuối."
+      },
+      {
+        "title": "Độ trễ",
+        "content": "Tín hiệu lặp lại sau mỗi tám phút. Vy tính đường truyền và phát hiện nguồn phát đang đi ngược quỹ đạo dự kiến."
+      },
+      {
+        "title": "Khoang rỗng",
+        "content": "Robot tiếp cận một khoang cứu hộ trống. Camera quay được hàng chữ khắc trên vách, chỉ về phía vành đai bụi."
+      },
+      {
+        "title": "Đèn dẫn đường",
+        "content": "Vy phát nửa sau giai điệu qua ăng ten dự phòng. Hàng chục đèn định vị lần lượt bật sáng giữa đám bụi."
+      },
+      {
+        "title": "Hồi âm",
+        "content": "Một con tàu già nua thoát khỏi vùng tối. Giọng cha vang trong tai nghe, trách cô vẫn còn huýt sai nốt cuối."
+      }
+    ]
+  },
+  {
+    "title": "Mùa hạ ở sân sau",
+    "author": "An Chi",
+    "genres": [
+      "Học đường",
+      "Tình cảm"
+    ],
+    "cover": "demo/covers/6.svg",
+    "chapters": [
+      {
+        "title": "Cây phượng",
+        "content": "Khoa xin ở lại trường chăm cây suốt hè. Cậu giấu trong túi lá thư định gửi cho cô bạn cùng bàn."
+      },
+      {
+        "title": "Lịch trực",
+        "content": "Trên bảng trực, tên Nhi nằm ngay cạnh tên cậu. Hai người chia đôi sân trường bằng một vệt nước từ vòi tưới."
+      },
+      {
+        "title": "Mầm xanh",
+        "content": "Một cây non mọc đúng đường ranh. Không ai chịu nhường nên sáng nào cả hai cũng đến tưới và suýt làm cây úng."
+      },
+      {
+        "title": "Lá thư ướt",
+        "content": "Cơn mưa bất ngờ làm nhòe lá thư trong túi áo. Nhi nhìn dòng chữ còn sót lại rồi đưa Khoa một tờ giấy khô."
+      },
+      {
+        "title": "Tựu trường",
+        "content": "Dưới gốc cây non, Khoa viết lời mời đi học cùng nhau. Nhi gật đầu và lấy ra tấm bản đồ đường đến nhà cậu."
+      }
+    ]
+  },
+  {
+    "title": "Đồng hồ không kim",
+    "author": "Nhật Quang",
+    "genres": [
+      "Bí ẩn",
+      "Trinh thám"
+    ],
+    "cover": "demo/covers/7.svg",
+    "chapters": [
+      {
+        "title": "Tiệm sửa đồ",
+        "content": "Giữa những chiếc đồng hồ đang chạy, có một chiếc mặt trống vẫn điểm chuông. Người chủ tiệm vừa biến mất đúng giờ ấy."
+      },
+      {
+        "title": "Âm vang",
+        "content": "Tâm ghi âm tiếng chuông rồi nghe chậm lại. Sau mỗi hồi chuông là tiếng bánh răng nghiến vào một chốt kim loại."
+      },
+      {
+        "title": "Vách gỗ",
+        "content": "Ở phía sau tủ, một ô vuông không bám bụi. Tâm áp mặt đồng hồ vào đó và nghe chốt cửa bật ra."
+      },
+      {
+        "title": "Căn phòng",
+        "content": "Ông chủ tiệm ngồi trong phòng cách âm với hộp nhạc vỡ. Cánh cửa tự khóa từ lúc ông mang chiếc đồng hồ ra trưng bày."
+      },
+      {
+        "title": "Giờ mở cửa",
+        "content": "Ngày hôm sau, tiệm treo biển mới. Bên cạnh giờ mở cửa là sơ đồ thoát hiểm do chính Tâm vẽ."
+      }
+    ]
+  },
+  {
+    "title": "Kiếm khách bên sông",
+    "author": "Vân Sơn",
+    "genres": [
+      "Kiếm hiệp",
+      "Phiêu lưu"
+    ],
+    "cover": "demo/covers/8.svg",
+    "chapters": [
+      {
+        "title": "Bến đò",
+        "content": "Lữ khách áo nâu tới bến đò tìm người thầy cũ. Bà lái đò bảo ông đã bỏ nghề và chỉ nhận học trò biết bơi."
+      },
+      {
+        "title": "Nước xiết",
+        "content": "Giữa sông, một chiếc bè chở gạo trôi khỏi dây neo. Người khách nhảy xuống đẩy bè về bãi cạn."
+      },
+      {
+        "title": "Dấu chân",
+        "content": "Trên bờ in hàng dấu chân quen thuộc của thầy. Chúng dẫn tới lán nhỏ nơi trẻ làng đang học chữ."
+      },
+      {
+        "title": "Bài học",
+        "content": "Thầy đưa anh viên phấn. Anh đứng trước bảng, mất cả buổi mới giảng xong chữ đầu tiên cho lũ trẻ."
+      },
+      {
+        "title": "Qua sông",
+        "content": "Sáng hôm sau, anh chèo đò đón học trò từ bờ bên kia. Thanh kiếm nằm yên trên vách lớp bên tấm bản đồ sông."
+      }
+    ]
+  },
+  {
+    "title": "Phố nhỏ đèn xanh",
+    "author": "Gió Nam",
+    "genres": [
+      "Tình cảm",
+      "Hài hước"
+    ],
+    "cover": "demo/covers/9.svg",
+    "chapters": [
+      {
+        "title": "Đèn hiệu",
+        "content": "Cứ tám giờ tối, cửa sổ đối diện phòng Thu lại sáng đèn xanh. Đó là tín hiệu bắt đầu buổi tập đàn của một người hàng xóm."
+      },
+      {
+        "title": "Song tấu",
+        "content": "Thu thử đệm theo bằng chiếc sáo cũ. Tiếng đàn ngập ngừng một nhịp rồi chậm lại cho cô bắt kịp."
+      },
+      {
+        "title": "Mất điện",
+        "content": "Một tối cả phố tối om. Thu cầm sáo xuống sân và bắt gặp chàng trai ôm đàn đang ngồi trên bậc thềm."
+      },
+      {
+        "title": "Khán giả",
+        "content": "Họ chơi bản nhạc quen thuộc dưới ánh nến. Hàng xóm mở cửa, kéo ghế ra ngồi quanh hai người."
+      },
+      {
+        "title": "Buổi hẹn",
+        "content": "Điện sáng trở lại từ lâu mà đèn xanh vẫn tắt. Tối nay cả hai đã hẹn tập ở cùng một ban công."
+      }
+    ]
+  },
+  {
+    "title": "Đảo của gió",
+    "author": "Trường Sa",
+    "genres": [
+      "Phiêu lưu",
+      "Bí ẩn"
+    ],
+    "cover": "demo/covers/10.svg",
+    "chapters": [
+      {
+        "title": "Cánh buồm",
+        "content": "Thuyền của Di trôi tới hòn đảo nơi mọi lá cờ đều chỉ về tâm núi. La bàn trong tay cô cũng quay theo."
+      },
+      {
+        "title": "Đường lên",
+        "content": "Di đi ngược những dòng suối khô. Dọc đường treo hàng trăm chiếc chuông bằng vỏ sò, im lặng giữa gió lớn."
+      },
+      {
+        "title": "Miệng núi",
+        "content": "Dưới đáy vực, một cánh quạt khổng lồ đang hút hết gió biển. Rong phủ kín chiếc cần điều khiển đã gỉ."
+      },
+      {
+        "title": "Dòng nước",
+        "content": "Di kéo cần, cánh quạt dừng lại. Nước ngầm trào lên qua nền đá và chảy xuống các lòng suối."
+      },
+      {
+        "title": "Căng buồm",
+        "content": "Chuông vỏ sò bỗng ngân vang. Di quay lại bến, lần đầu thấy cánh buồm của mình căng gió hướng ra biển."
+      }
+    ]
+  },
+  {
+    "title": "Đêm ở toa số chín",
+    "author": "Tử Yên",
+    "genres": [
+      "Kinh dị",
+      "Bí ẩn"
+    ],
+    "cover": "demo/covers/11.svg",
+    "chapters": [
+      {
+        "title": "Vé thừa",
+        "content": "Đoàn tàu chỉ có tám toa. Vậy mà người soát vé vẫn gõ cửa từng khoang tìm hành khách ngồi toa số chín."
+      },
+      {
+        "title": "Đường hầm",
+        "content": "Khi tàu vào hầm, phía cuối đoàn hiện thêm một cánh cửa. Mai nhìn thấy bóng mình đứng bên kia lớp kính."
+      },
+      {
+        "title": "Gương tối",
+        "content": "Cái bóng giơ tay ra hiệu im lặng. Ngay sau lưng Mai, tiếng bước chân người soát vé dừng lại."
+      },
+      {
+        "title": "Điểm danh",
+        "content": "Từng cái tên được đọc lên trong loa. Mai nhận ra đó là danh sách hành khách mất tích năm trước, trừ cái tên cuối cùng."
+      },
+      {
+        "title": "Bình minh",
+        "content": "Tàu ra khỏi hầm và Mai chạy xuống sân ga. Trong tấm kính nhà chờ, cái bóng của cô vẫn đang ngồi trên tàu."
+      }
+    ]
+  },
+  {
+    "title": "Robot nghỉ phép",
+    "author": "Gia Bảo",
+    "genres": [
+      "Khoa học viễn tưởng",
+      "Hài hước"
+    ],
+    "cover": "demo/covers/12.svg",
+    "chapters": [
+      {
+        "title": "Đơn xin nghỉ",
+        "content": "Robot dọn nhà số Bảy nộp đơn xin nghỉ phép. Mục lý do ghi rõ cần tìm hiểu vì sao con người thích nằm dài."
+      },
+      {
+        "title": "Công viên",
+        "content": "Bảy trải khăn lên cỏ rồi nằm im. Ba phút sau, nó đã nhặt sạch lá rụng trong bán kính mười mét."
+      },
+      {
+        "title": "Thử lại",
+        "content": "Bảy tắt bộ cảm biến bụi và ngắm trời. Nó phát hiện một đám mây giống hệt chiếc tất thất lạc của chủ nhà."
+      },
+      {
+        "title": "Phát minh",
+        "content": "Cuối ngày Bảy tạo ra chế độ nghỉ ngơi tự động. Máy hút bụi hàng xóm lập tức đăng ký dùng thử."
+      },
+      {
+        "title": "Đi làm lại",
+        "content": "Sáng thứ hai, Bảy về nhà đúng giờ. Nó xin thêm một ngày nghỉ để viết báo cáo dài về lợi ích của việc chẳng làm gì."
+      }
+    ]
+  },
+  {
+    "title": "Tiếng sáo trên đèo",
+    "author": "Lam Khê",
+    "genres": [
+      "Kiếm hiệp",
+      "Kỳ ảo"
+    ],
+    "cover": "demo/covers/13.svg",
+    "chapters": [
+      {
+        "title": "Lạc lối",
+        "content": "Sương phủ kín đường lên đèo. Cô học trò nhỏ lần theo tiếng sáo và gặp một con hạc trắng mang thẻ bài của sư phụ."
+      },
+      {
+        "title": "Thử thách",
+        "content": "Hạc đặt thẻ bài xuống trước hai lối rẽ. Mỗi con đường đều vọng lại cùng một khúc sáo, chỉ khác nhau ở nhịp thở."
+      },
+      {
+        "title": "Lối cũ",
+        "content": "Cô chọn con đường có tiếng người lấy hơi giữa chừng. Nơi cuối dốc, sư phụ đang dìu một lữ khách bị thương."
+      },
+      {
+        "title": "Gọi đàn",
+        "content": "Cô thổi khúc sáo vừa nghe để gọi người trong trấn. Từ thung lũng, cả đàn hạc trắng bay lên dẫn đường."
+      },
+      {
+        "title": "Tan sương",
+        "content": "Khi nắng lên, sư phụ giao cây sáo cho cô. Từ mùa đông ấy, người lạc trên đèo luôn nghe thấy tiếng sáo đưa về."
+      }
+    ]
+  },
+  {
+    "title": "Căn phòng mười ba",
+    "author": "Thu Phong",
+    "genres": [
+      "Kinh dị",
+      "Học đường"
+    ],
+    "cover": "demo/covers/14.svg",
+    "chapters": [
+      {
+        "title": "Danh sách",
+        "content": "Danh sách trực nhật có thêm phòng mười ba. Cả dãy nhà chỉ có mười hai phòng và một cầu thang cụt."
+      },
+      {
+        "title": "Vết mực",
+        "content": "Hà định gạch số phòng lạ đi. Mực trên giấy chảy xuống sàn thành một đường đen dẫn tới chân cầu thang."
+      },
+      {
+        "title": "Cửa lớp",
+        "content": "Sau bức tường là lớp học phủ bụi. Trên bàn giáo viên có một quyển sổ điểm đang mở đúng ngày hôm nay."
+      },
+      {
+        "title": "Chỗ trống",
+        "content": "Mười hai chiếc ghế quay về phía Hà. Từ dưới ngăn bàn cuối cùng, tiếng ai đó thì thầm nhờ cô điểm danh hộ."
+      },
+      {
+        "title": "Tan học",
+        "content": "Hà đóng sổ và chạy ra ngoài khi chuông reo. Sáng hôm sau, ảnh chụp cả lớp có thêm một người mặc chiếc áo giống hệt cô."
+      }
+    ]
+  },
+  {
+    "title": "Bưu điện ngày mai",
+    "author": "Hoài An",
+    "genres": [
+      "Khoa học viễn tưởng",
+      "Tình cảm"
+    ],
+    "cover": "demo/covers/15.svg",
+    "chapters": [
+      {
+        "title": "Con tem",
+        "content": "Khánh nhận tấm bưu thiếp đóng dấu năm sau. Người gửi nhắc cậu đừng bỏ chuyến xe chiều thứ sáu."
+      },
+      {
+        "title": "Trễ giờ",
+        "content": "Xe vừa đi khuất khi Khánh đến bến. Một cô gái cũng lỡ chuyến đang thử gọi chiếc điện thoại công cộng cũ."
+      },
+      {
+        "title": "Cuộc gọi",
+        "content": "Đầu dây bên kia là giọng Khánh già hơn một chút. Giọng nói chỉ kịp dặn hai người ghé bưu điện trước khi đóng cửa."
+      },
+      {
+        "title": "Chuyến xe",
+        "content": "Bác bưu tá cho họ đi nhờ xe giao thư. Suốt chuyến đi, hai người kể nhau nghe những dự định cho năm tới."
+      },
+      {
+        "title": "Một năm sau",
+        "content": "Đúng ngày kỷ niệm gặp nhau, họ quay lại bưu điện. Khánh mua một con tem rồi cẩn thận viết địa chỉ nhà mình lên bưu thiếp."
+      }
+    ]
+  }
+]

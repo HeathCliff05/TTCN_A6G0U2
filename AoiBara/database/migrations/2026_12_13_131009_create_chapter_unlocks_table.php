@@ -6,26 +6,20 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('coin_transactions', function (Blueprint $table) {
+        Schema::create('chapter_unlocks', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users');
-            $table->string('type',20);
-            $table->unsignedBigInteger('amount');
-            $table->text('description');
+            $table->foreignId('chapter_id')->constrained('chapters');
+            $table->unsignedBigInteger('coin_price');
             $table->timestamp('created_at');
+            $table->unique(['user_id', 'chapter_id']);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('coin_transactions');
+        Schema::dropIfExists('chapter_unlocks');
     }
 };

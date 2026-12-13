@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+<title>Phố nhỏ đèn xanh</title>
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#332647"/><stop offset="1" stop-color="#724978"/></linearGradient></defs>
+<path fill="url(#g)" d="M0 0h400v600H0z"/>
+<circle cx="200" cy="323" r="124" fill="#a1f6d4"/>
+<path d="M200 237v62m0 67v53m-42-120h84v67h-84z" fill="none" stroke="#332647" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="#332647" d="M0 420Q90 522 214 476T400 401V600H0Z"/>
+<g text-anchor="middle" fill="#fff"><text x="200" y="110" font-family="Georgia,serif" font-size="32" font-weight="bold">Phố nhỏ đèn xanh</text><text x="200" y="543" font-family="Arial,sans-serif" font-size="20" letter-spacing="2">Gió Nam</text></g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+<title>Đồng hồ không kim</title>
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#243b40"/><stop offset="1" stop-color="#527272"/></linearGradient></defs>
+<path fill="url(#g)" d="M0 0h400v600H0z"/>
+<circle cx="200" cy="323" r="124" fill="#f6bc68"/>
+<path d="M200 247a77 77 0 1 0 1 0 M200 247v16m0 122v16m-77-77h16m122 0h16" fill="none" stroke="#243b40" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="#243b40" d="M0 420Q90 514 214 476T400 401V600H0Z"/>
+<g text-anchor="middle" fill="#fff"><text x="200" y="110" font-family="Georgia,serif" font-size="32" font-weight="bold">Đồng hồ không kim</text><text x="200" y="543" font-family="Arial,sans-serif" font-size="20" letter-spacing="2">Nhật Quang</text></g>
+</svg>

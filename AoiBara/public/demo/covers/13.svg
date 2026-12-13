@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+<title>Tiếng sáo trên đèo</title>
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#193436"/><stop offset="1" stop-color="#487451"/></linearGradient></defs>
+<path fill="url(#g)" d="M0 0h400v600H0z"/>
+<circle cx="200" cy="323" r="124" fill="#f1cc89"/>
+<path d="M117 375l155-124 12 15-155 124z M149 355l8 10m16-30 8 10m16-30 8 10" fill="none" stroke="#193436" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="#193436" d="M0 420Q90 538 214 476T400 401V600H0Z"/>
+<g text-anchor="middle" fill="#fff"><text x="200" y="110" font-family="Georgia,serif" font-size="32" font-weight="bold">Tiếng sáo trên đèo</text><text x="200" y="543" font-family="Arial,sans-serif" font-size="20" letter-spacing="2">Lam Khê</text></g>
+</svg>

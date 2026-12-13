@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+<title>Đảo của gió</title>
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#00445b"/><stop offset="1" stop-color="#13808a"/></linearGradient></defs>
+<path fill="url(#g)" d="M0 0h400v600H0z"/>
+<circle cx="200" cy="323" r="124" fill="#f8dd9e"/>
+<path d="M205 233v138H101z M219 266v105h70z M95 385h200l-33 24H123z" fill="none" stroke="#00445b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="#00445b" d="M0 420Q90 526 214 476T400 401V600H0Z"/>
+<g text-anchor="middle" fill="#fff"><text x="200" y="110" font-family="Georgia,serif" font-size="32" font-weight="bold">Đảo của gió</text><text x="200" y="543" font-family="Arial,sans-serif" font-size="20" letter-spacing="2">Trường Sa</text></g>
+</svg>

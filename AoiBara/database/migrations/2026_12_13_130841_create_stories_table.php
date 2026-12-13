@@ -6,26 +6,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('stories', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('author_id')->constrained('users');
-            $table->string('title',255);
-            $table->text('description')->nullable();
-            $table->string('cover_image',255)->nullable();
-            $table->string('status',20);
-            $table->string('approval_status',20);
+            $table->foreignId('created_by')->constrained('users');
+            $table->string('title', 255);
+            $table->string('author_name', 255)->nullable();
+            $table->text('description');
+            $table->string('cover_image', 255);
+            $table->string('visibility_status', 20);
+            $table->string('publication_status', 20);
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('stories');
