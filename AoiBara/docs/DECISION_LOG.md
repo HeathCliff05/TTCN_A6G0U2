@@ -40,10 +40,11 @@
 
 ### DEC-004 – Phạm vi Frontend đợt 1 chỉ gồm nhóm Người đọc
 
-- **Trạng thái:** `APPROVED`
+- **Trạng thái:** `DEPRECATED`
 - **Phạm vi:** Frontend đợt 1
 - **Quyết định:** Chỉ triển khai 6 nhóm trang: Trang chủ; Danh sách truyện; Chi tiết truyện; Đọc chương; Đăng nhập và đăng ký; Trang cá nhân và tủ sách. Không triển khai giao diện Quản trị viên, Tác giả hoặc nhóm người dùng khác trong đợt này.
 - **Căn cứ:** `FRONTEND_SPEC.md`, phần 3.
+- **Thay thế:** DEC-018 xác nhận Frontend phụ trách toàn bộ giao diện.
 
 ### DEC-005 – Frontend đợt 1 sử dụng dữ liệu giả lập
 
@@ -138,3 +139,84 @@ Khi có quyết định mới:
 ---
 
 **Nguyên tắc:** Decision Log ghi lại quyết định đã được xác nhận; không phải nơi AI tự đưa ra quyết định thay nhóm.
+
+---
+
+## 6. Cập nhật theo văn bản bàn giao trung tâm v1.0 – 30/11/2026
+
+Văn bản nguồn: [`AOIBARA_CENTRAL_HANDOVER_v1.0_2026-11-30.md`](AOIBARA_CENTRAL_HANDOVER_v1.0_2026-11-30.md). Các quyết định dưới đây bổ sung và thay thế nội dung cũ khi có xung đột. Các mục DEC-001 đến DEC-010 vẫn có hiệu lực nếu không mâu thuẫn với phần này. Những báo cáo trạng thái cũ ở mục 4 chỉ là ghi nhận lịch sử, không chứng minh trạng thái repository hiện tại.
+
+### DEC-011 – Vai trò và quyền quyết định
+
+- **Trạng thái:** `APPROVED`
+- **Quyết định:** Nhóm trưởng Backend-Database quyết định nghiệp vụ, kiến trúc, thiết kế dữ liệu và quy ước API. Frontend triển khai theo nội dung thống nhất; không tự đổi các quyết định này.
+
+### DEC-012 – Tác nhân và vai trò quản trị
+
+- **Trạng thái:** `APPROVED`
+- **Quyết định:** Tác nhân người dùng gồm Khách, Người đọc, Quản trị viên; Cổng thanh toán là hệ thống bên ngoài. Không có Author/Tác giả hoặc Super Admin. Chỉ có một cấp Admin, Admin quản lý nội dung trực tiếp, không có quy trình duyệt truyện.
+- **Thay thế:** Các phần cũ coi Tác giả, yêu cầu đăng ký tác giả hoặc quy trình duyệt tác giả/chương/truyện là nghiệp vụ hiện hành.
+
+### DEC-013 – Nghiệp vụ xu, thanh toán, VIP và bình luận
+
+- **Trạng thái:** `APPROVED`
+- **Quyết định:** Áp dụng đầy đủ luồng xu/thanh toán phía máy chủ, chống cộng xu trùng, snapshot giá/số xu của đơn nạp, cộng xu thủ công có lý do và người thực hiện trong transaction; mở khóa VIP phải cập nhật xu, giao dịch và quyền nhất quán. Bình luận gắn với trang chi tiết truyện, Người đọc xóa bình luận của mình, Admin xử lý bình luận vi phạm. Quy tắc đầy đủ nằm trong văn bản bàn giao trung tâm.
+- **Thay thế:** Mô tả cũ rằng hệ thống chỉ mô phỏng nạp coin hoặc bỏ qua tích hợp thanh toán thật.
+
+### DEC-014 – Database là giai đoạn tiếp theo (đã được cập nhật)
+
+- **Trạng thái:** `APPROVED`
+- **Quyết định:** Giai đoạn tiếp theo được xác định là phân tích và thiết kế Database theo quy trình trong văn bản trung tâm.
+- **Ghi chú:** Quyết định này được cụ thể hóa và thay thế về cách thực hiện bởi `DEC-016`: bỏ Database cũ và thiết kế lại từ đầu.
+
+### DEC-015 – Hợp đồng giao tiếp trước tích hợp
+
+- **Trạng thái:** `APPROVED`
+- **Quyết định:** Frontend chỉ tích hợp sau khi hợp đồng giao tiếp đủ rõ và được thống nhất. Laravel Full-stack MVC/Blade vẫn là kiến trúc; chưa chốt chức năng nào dùng web routes/Blade hay API. Không mặc định REST cho toàn hệ thống.
+
+## 7. Cập nhật quyết định bổ sung từ nhóm trưởng
+
+### DEC-016 – Thiết kế lại Database từ đầu
+
+- **Trạng thái:** `APPROVED`
+- **Quyết định:** Nhóm trưởng xác nhận Database cũ bỏ rồi và sẽ làm lại Database từ đầu. Schema cũ, 13 bảng, migrations và 12 models trong tài liệu cũ không phải nền tảng của thiết kế mới. Thực hiện phân tích nghiệp vụ, thiết kế thực thể và ERD, rà soát/duyệt rồi mới triển khai migrations.
+- **Giới hạn:** Đây là cập nhật tài liệu; chưa xóa hay thay đổi database/repository thật.
+
+## 8. Nội dung còn cần nhóm trưởng xác nhận
+
+### PENDING-004 – Khách trong phạm vi Frontend Reader-only (đã giải quyết)
+
+- **Trạng thái:** `RESOLVED`
+- **Kết quả:** Đã được làm rõ trong DEC-018: Frontend phụ trách toàn bộ giao diện của hệ thống, gồm Khách, Người đọc và Admin.
+
+### PENDING-006 – Hợp đồng tích hợp
+
+- **Nội dung:** Với từng chức năng, dùng Laravel web routes/Blade hay API; định dạng, xác thực, lỗi và các quy tắc request cần thống nhất.
+- **Lý do:** Điều kiện tích hợp đã chốt nhưng nội dung hợp đồng và lựa chọn giao tiếp cụ thể chưa có.
+
+### PENDING-007 – Thống kê hệ thống
+
+- **Nội dung:** Chỉ số, công thức, bộ lọc thời gian và cách tính thống kê Admin.
+- **Lý do:** Nghiệp vụ xem thống kê đã chốt; các chỉ số cụ thể chưa được định nghĩa.
+
+### PENDING-008 – Tên trạng thái và các chi tiết triển khai
+
+- **Nội dung:** Giá trị enum/chuỗi cụ thể, trạng thái đơn nạp dự kiến, quy tắc trạng thái truyện/chương và chi tiết dữ liệu cần dùng.
+- **Lý do:** Không suy diễn các giá trị triển khai thành quyết định chính thức; văn bản trung tâm nêu trạng thái đơn nạp là dự kiến và cần trình duyệt nếu thay đổi.
+
+## 9. Quyết định về thứ tự ưu tiên
+
+### DEC-017 – Ưu tiên chức năng chính trước chức năng phụ
+
+- **Trạng thái:** `APPROVED`
+- **Quyết định:** Triển khai các luồng chính trước, sau đó mới tới chức năng phụ. Nhóm chính gồm tài khoản/quyền truy cập, tra cứu và đọc truyện; quản trị truyện/chương/thể loại; xu, thanh toán, giao dịch và mở khóa VIP. Nhóm phụ gồm thư viện/theo dõi, lịch sử đọc, thông báo, tùy chỉnh giao diện, bình luận và thống kê Admin.
+- **Ghi chú:** Nhóm chức năng này là thứ tự ưu tiên triển khai, không thay đổi nghiệp vụ đã chốt hoặc quyền quyết định của nhóm trưởng.
+
+## 10. Cập nhật phạm vi Frontend
+
+### DEC-018 – Frontend phụ trách toàn bộ giao diện
+
+- **Trạng thái:** `APPROVED`
+- **Quyết định:** Frontend xây dựng toàn bộ giao diện cho Khách, Người đọc và Quản trị viên. Có thể hỗ trợ công việc ngoài phạm vi giao diện khi thật sự cần thiết và có phối hợp.
+- **Ranh giới:** Frontend không tự quyết nghiệp vụ, phân quyền, Database, kiến trúc Backend hay API. Không có giao diện Author/Tác giả hoặc Super Admin.
+- **Thay thế:** DEC-004 và giới hạn Reader-only trong chỉ thị Frontend cũ về phạm vi tổng thể.

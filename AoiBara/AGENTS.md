@@ -50,131 +50,117 @@ Boost replaces these bootstrap instructions with guidelines tailored to the appl
 
 ## 1. Project Overview
 
-AoiBara is a Laravel Full-stack MVC web application.
-
-The project uses a single Laravel codebase for Frontend and Backend. Do not create a separate Frontend project or introduce an independent API architecture without approval.
+AoiBara is a Laravel Full-stack MVC web application. Frontend and Backend are maintained in one Laravel repository. Do not create a separate Frontend project or introduce an independent API architecture without approval from the Backend-Database team lead.
 
 ## 2. Mandatory Documentation
 
-Before performing any task, read
+Before performing a project task, read these files from the `docs/` directory:
 
-1. `docsREADME.md` – Project documentation index and instructions.
-2. `docsPROJECT_MASTER.md` – Overall project context and architecture.
-3. `docsCURRENT_STATUS.md` – Current implementation status.
+1. `docs/README.md` – Documentation index and working rules.
+2. `docs/PROJECT_MASTER.md` – Project context, architecture, scope, and responsibilities.
+3. `docs/CURRENT_STATUS.md` – Confirmed implementation status and open items.
+4. `docs/DECISION_LOG.md` – Approved decisions and pending decisions.
 
-Then read the relevant task-specific documents
+Then read the relevant technical document:
 
-- Frontend tasks `docsFRONTEND_SPEC.md`
-- Backend and Database tasks `docsBACKEND_DATABASE.md`
-- Approved decisions `docsDECISION_LOG.md`
+- Frontend/UI tasks: `docs/FRONTEND_SPEC.md`.
+- Backend, Database, Models, Migrations, Eloquent, or business logic: `docs/BACKEND_DATABASE.md`.
+- When the documents disagree, also read `docs/DECISION_UPDATE_2026-11-30.md` and follow the latest approved decision.
 
-Do not assume that an unfinished feature has already been implemented.
+Do not assume an unfinished feature has already been implemented. Treat the central handover as business context and the decision log/update as the record of later clarifications.
 
 ## 3. Authority and Decision Rules
 
-The Backend-Database team lead has final technical authority over
+The Backend-Database team lead has final technical authority over:
 
 - System architecture.
-- Database schema and migrations.
-- Models and Eloquent relationships.
+- Database analysis, schema, migrations, models, and Eloquent relationships.
 - Official field names and data structures.
 - Business rules and application workflows.
-- Authorization and permissions.
+- Authentication, authorization, and permissions.
 - API contracts and Backend data delivery.
 
-Frontend must follow approved Backend-Database decisions.
+Frontend follows approved Backend-Database decisions. Do not independently invent or change technical decisions that belong to Backend-Database.
 
-Do not independently invent or change technical decisions that belong to Backend-Database.
+The project coordinator defines product requirements, coordinates tasks, and reviews deliverables. If an instruction conflicts with an approved technical decision, identify the conflict and obtain the team lead's decision before changing technical behavior.
 
-The project coordinator defines product requirements, coordinates tasks and reviews deliverables.
+## 4. Frontend and UI Scope
 
-## 4. Frontend Restrictions
+Frontend is responsible for **all user interfaces** in the approved product scope:
 
-For Frontend tasks
+- Public/Guest interfaces, including browsing, searching/filtering, story details, and registration.
+- Reader interfaces, including reading, account, coin/VIP-related screens, and reader utilities.
+- Admin interfaces for the single Admin role, including story/chapter/genre management, user management, coin packages and transactions, comment moderation, and system statistics.
 
-- Follow `docsFRONTEND_SPEC.md`.
-- Use Laravel Blade, HTML, CSS, Bootstrap 5, Vanilla JavaScript and the approved project toolchain.
-- Preserve the approved Dark Theme design.
-- Prioritize Desktop, then ensure Mobile responsiveness.
-- Release 1 focuses only on Reader-facing interfaces.
-- Use mock data where Backend integration is not yet available.
+There is no Author interface or Super Admin interface. The older Reader-only Release 1 restriction is superseded by the updated project decision.
 
-Do not independently
+Frontend may help with work outside UI when it is genuinely necessary and coordinated with the Backend-Database lead. This does not authorize Frontend or Codex to decide business rules, permissions, schema, Backend architecture, or API contracts.
 
-- Modify Models or Migrations.
-- Change database schema or official field names.
-- Implement or invent business rules.
-- Invent API endpoints or response formats.
-- Modify Backend authorization or permissions.
-- Add Admin or Author interfaces to Release 1 without approval.
+Prioritize core functions before supporting functions. Core work includes account/access, story discovery and reading, Admin content management, and coin/payment/VIP flows. Supporting work follows once the core flows are stable: library/following, reading history, notifications, reading preferences, comments, and statistics. Follow `docs/PROJECT_MASTER.md` and the latest decision update for detail.
 
-## 5. Backend and Database Restrictions
+Use Laravel Blade, HTML, CSS, Bootstrap 5, Vanilla JavaScript, and the approved project toolchain. Preserve the approved Dark Theme, design Desktop first, and ensure Mobile responsiveness. Use mock data while Backend integration is unavailable. Do not shift business decisions or payment/security logic into the browser.
 
-For Backend or Database tasks
+Before Frontend integrates with Backend, there must be an agreed communication contract for the relevant flows. The contract must specify whether a web Route/Blade or API is used and define the necessary request, validation, authentication/authorization, response, and error behavior. Do not invent endpoints or response formats. Laravel MVC/Blade is the current architecture; do not assume every feature uses REST.
 
-- Follow `docsBACKEND_DATABASE.md`.
-- Respect the approved Laravel MVC architecture.
-- Preserve existing database structures unless an authorized change is requested.
-- Do not invent unspecified fields, enum values, statuses, relationships or API contracts.
-- Check existing code before creating new Models, Controllers, Routes or Migrations.
-- Never run destructive database commands without explicit approval.
+## 5. Backend and Database Rules
+
+- Follow `docs/BACKEND_DATABASE.md`, `docs/DECISION_LOG.md`, and the latest approved decision update.
+- The old Database design is discarded as the basis for future work. Analyze and design the new Database from scratch from approved business requirements. Do not treat the older 13-table/12-model material as the target schema.
+- Work through business entities, attributes, keys, relationships, ERD, review/approval, and only then migrations and verification.
+- Do not infer unspecified fields, enum values, statuses, relationships, or API contracts.
+- Inspect the repository before creating or changing Models, Controllers, Routes, or Migrations.
+- Never run destructive database commands or delete database data without explicit approval for that action.
+- Do not modify `.env`, credentials, or private configuration.
 
 ## 6. Working Rules
 
-Before modifying code
+Before changing application code:
 
-1. Inspect the existing project structure.
-2. Read the relevant documentation.
-3. Identify the exact files affected.
-4. Explain the intended changes when the task has significant architectural impact.
-5. Do not make unrelated changes.
+1. Inspect the existing project structure and relevant files.
+2. Read the applicable project documents.
+3. Identify the exact files and behavior affected.
+4. For significant architectural or data changes, explain the intended change and wait for the required Backend-Database decision.
+5. Keep changes within the assigned scope and avoid unrelated edits.
 
-While working
+While working:
 
-- Preserve existing conventions and naming.
-- Avoid unnecessary dependencies.
-- Do not duplicate existing functionality.
+- Preserve existing conventions and naming unless an approved decision changes them.
+- Avoid unnecessary dependencies and duplicate functionality.
 - Do not overwrite unrelated work.
-- Do not modify `.env`, credentials or private configuration.
 - Do not commit secrets or local runtime files.
 
-After modifying code
+After changes:
 
-1. Summarize changed files.
-2. Explain important implementation decisions.
-3. Run relevant checks or tests when possible.
-4. Report errors and unverified behavior honestly.
-5. Identify any required Backend-Database decisions.
-6. Update relevant documentation if an approved project decision or implementation status changes.
+1. Summarize files changed and why.
+2. Explain important implementation decisions and impacts.
+3. Run relevant checks when requested or appropriate, and report results accurately.
+4. Identify errors, unverified behavior, and decisions still needed from Backend-Database.
+5. Update relevant documentation when an approved project decision or confirmed implementation status changes.
 
-Never claim that a feature works unless it has actually been tested.
+Never claim a feature works unless it has actually been verified.
 
 ## 7. Git Rules
 
 - Work only within the assigned repository and task scope.
 - Do not directly commit or push to `main` unless explicitly authorized.
-- Use a separate feature branch for development tasks.
+- Use a separate feature branch for development tasks when required by the project workflow.
 - Inspect Git changes before committing.
 - Do not overwrite or discard another contributor's changes.
-- Do not commit `.env`, `vendor`, `node_modules` or generated runtime files.
+- Do not commit `.env`, `vendor`, `node_modules`, or generated runtime files.
 - Submit changes for review before merging into `main`.
 
 ## 8. Documentation and Conflict Resolution
 
-Documentation is the source of project context and approved decisions.
+Project documentation records approved decisions and context. When documents conflict:
 
-When documents conflict
-
-1. Check `docsDECISION_LOG.md` for the latest approved decision.
+1. Check `docs/DECISION_LOG.md` and the latest approved decision update.
 2. Check the relevant technical specification.
-3. Check `docsCURRENT_STATUS.md` for implementation status.
-4. Do not silently resolve important technical conflicts.
-5. Ask for clarification when a decision requires the Backend-Database team lead.
+3. Check `docs/CURRENT_STATUS.md` for implementation status.
+4. Do not silently resolve significant conflicts.
+5. Ask the Backend-Database team lead when a technical decision is required.
 
-Do not treat suggestions, assumptions or unfinished work as approved decisions.
+Do not treat suggestions, assumptions, or unfinished work as approved decisions. A newer approved decision supersedes an older conflicting instruction.
 
 ## 9. General Instruction
 
-The goal is to develop AoiBara consistently with its approved architecture, database design, UI specifications and project decisions.
-
-Accuracy, compatibility, maintainability and controlled changes take priority over unnecessary complexity or speed.
+Develop AoiBara consistently with the approved architecture, newly designed Database, full UI scope, and project decisions. Accuracy, compatibility, maintainability, and controlled changes take priority over unnecessary complexity or speed.

@@ -1,221 +1,57 @@
 # AOIBARA – PROJECT MASTER
 
-**Tên dự án:** AoiBara  
-**Loại tài liệu:** Tài liệu tổng quan và điều phối dự án  
-**Trạng thái:** APPROVED – Tổng hợp từ các tài liệu nguồn hiện có  
-**Phạm vi:** Toàn bộ dự án AoiBara  
-**Ngôn ngữ tài liệu:** Tiếng Việt
+**Căn cứ nghiệp vụ:** [Văn bản bàn giao trung tâm v1.0 ngày 30/11/2026](AOIBARA_CENTRAL_HANDOVER_v1.0_2026-11-30.md). Nhóm trưởng Backend-Database có quyền quyết định nghiệp vụ, kiến trúc, Database và API.
 
----
+## 1. Tổng quan và công nghệ
 
-## 1. Mục đích tài liệu
+AoiBara là hệ thống đọc truyện trực tuyến. Kiến trúc đã chốt là Laravel Full-stack MVC, Laravel Blade và MySQL; Backend xử lý nghiệp vụ, phân quyền và truy cập dữ liệu. Các tài liệu kỹ thuật cũ ghi nhận Laravel 13.11, PHP 8.3.36, Eloquent, Bootstrap 5, JavaScript thuần và Vite; cần đối chiếu cấu hình repository nếu nhiệm vụ yêu cầu xác minh phiên bản thực tế. Không tự ý đổi framework hoặc kiến trúc.
 
-Tài liệu này cung cấp bối cảnh chung để AI và thành viên tham gia dự án hiểu thống nhất về AoiBara, kiến trúc, phạm vi triển khai, trách nhiệm các nhóm và cách sử dụng tài liệu.
+## 2. Tác nhân và sản phẩm
 
-Đây là tài liệu tổng quan. Các quyết định kỹ thuật chi tiết phải được tra cứu trong tài liệu chuyên trách tương ứng, không dùng bản tổng quan này để thay thế chúng.
+- **Khách:** tra cứu/tìm kiếm/lọc truyện công khai, xem chi tiết và đăng ký.
+- **Người đọc:** đọc truyện, tài khoản cá nhân, xu, thư viện, lịch sử, bình luận, tùy chỉnh giao diện và thông báo theo văn bản trung tâm.
+- **Quản trị viên:** một cấp quyền duy nhất; trực tiếp quản lý truyện/chương, thể loại, tài khoản, gói xu, đơn nạp/giao dịch, bình luận và thống kê. Không có Author/Tác giả, Super Admin hoặc quy trình duyệt truyện.
+- **Cổng thanh toán:** hệ thống bên ngoài xác nhận giao dịch theo luồng máy chủ.
 
-## 2. Tổng quan dự án
+## 3. Phạm vi Frontend
 
-AoiBara là website đọc truyện được xây dựng trên nền tảng Laravel Full-stack MVC.
+Theo xác nhận mới của nhóm trưởng, Frontend phụ trách **toàn bộ phần giao diện của hệ thống** cho Khách, Người đọc và Quản trị viên, theo nghiệp vụ và quyền hạn đã chốt. Các giao diện gồm phần công khai (tra cứu/tìm kiếm/lọc, chi tiết truyện, đăng ký), trải nghiệm Người đọc (đọc truyện, tài khoản, xu/VIP và các tiện ích) và khu vực Admin (quản lý nội dung, tài khoản, gói xu/giao dịch, bình luận và thống kê).
 
-Frontend và Backend nằm trong cùng một dự án Laravel, không tách thành hai dự án độc lập.
+Phạm vi Reader-only của chỉ thị cũ được thay thế về phạm vi tổng thể. Frontend có thể hỗ trợ công việc ngoài giao diện khi thật sự cần thiết và có phối hợp. Điều này không trao quyền tự quyết nghiệp vụ, phân quyền, Database, kiến trúc Backend hoặc API; nhóm trưởng Backend-Database vẫn là người quyết định cuối cùng. Không xây dựng giao diện Author/Tác giả hoặc Super Admin vì các vai trò này không thuộc hệ thống.
 
-Hệ thống sử dụng MySQL để lưu trữ dữ liệu và Laravel Eloquent ORM để tương tác với Database. Giao diện được xây dựng bằng Laravel Blade.
+Dark Theme và Desktop-first/Responsive Mobile từ chỉ thị trước tiếp tục là quyết định giao diện hiện có; áp dụng thống nhất cho các nhóm trang, có thể tinh chỉnh theo ngữ cảnh sử dụng mà không tự đổi nghiệp vụ.
 
-## 3. Công nghệ chính thức
+## 4. Tích hợp và API
 
-| Thành phần | Công nghệ |
-|---|---|
-| Kiến trúc | Laravel Full-stack MVC |
-| Backend Framework | Laravel 13.11 |
-| Ngôn ngữ Backend | PHP 8.3.36 x64 |
-| Database | MySQL |
-| ORM | Laravel Eloquent |
-| Frontend Template | Laravel Blade |
-| HTML | HTML5 |
-| CSS Framework | Bootstrap 5 |
-| CSS | CSS3 |
-| JavaScript | JavaScript thuần |
-| Build Tool | Vite |
-| Package Manager | npm |
-| Quản lý mã nguồn | Git / GitHub |
-| Môi trường phát triển | Laragon Full trên Windows 11 |
+Frontend không truy cập Database, không tự quyết định quyền VIP, xu, thanh toán hay trạng thái nghiệp vụ. Trước tích hợp phải có hợp đồng giao tiếp đủ rõ: chức năng, route/API, method, request, validation, xác thực/phân quyền, response, lỗi và các quy tắc giao dịch liên quan. Laravel Blade/MVC là kiến trúc đã chốt; nhóm trưởng quyết định từng chức năng dùng web routes/Blade hay API. Không tự giả định REST API hoặc tự tạo hợp đồng.
 
-Không triển khai React, Vue, Angular hoặc Next.js thành một dự án Frontend độc lập trong kiến trúc hiện tại. Không sử dụng Tailwind CSS cho phạm vi Frontend đợt 1.
+## 5. Database – quyết định cập nhật ngày 30/11/2026
 
-## 4. Kiến trúc hệ thống
+Theo quyết định mới của nhóm trưởng Backend-Database, Database cũ bị bỏ và Database sẽ được phân tích, thiết kế lại từ đầu. Danh sách 13 bảng, migrations và 12 models trong tài liệu cũ không còn là nền tảng/chuẩn để triển khai thiết kế mới. Quy trình mới: thực thể nghiệp vụ → thuộc tính/khóa/quan hệ → ERD → rà soát và duyệt → migrations → xác minh Database.
 
-Mô hình xử lý tổng quát:
+Các chi tiết kỹ thuật cũ không được tự động đưa sang schema mới. Có thể tham khảo lại từng quyết định không mâu thuẫn, nhưng phải phân tích và duyệt lại theo nghiệp vụ hiện hành. Không có thao tác nào trên repository hoặc database thật được thực hiện trong lượt cập nhật tài liệu này.
 
-```text
-Browser → Route → Controller → Model → MySQL
-                         ↓
-                    Blade View
-                         ↓
-                      Browser
-```
+## 6. Quy tắc nghiệp vụ nền tảng
 
-Trách nhiệm các thành phần:
+- Tài khoản bị khóa vẫn giữ dữ liệu, xu, giao dịch, thư viện và quyền VIP; không xóa cứng trong quản trị thông thường.
+- Nội dung do Admin quản lý trực tiếp; truyện/chương có thể ẩn hoặc ngừng phát hành, không mở khóa mới khi đã ẩn/ngừng phát hành; quyền VIP đã mua vẫn được giữ.
+- Xu nạp theo gói cố định. Đơn lưu giá và số xu lúc tạo; chỉ cộng xu sau xác minh máy chủ thành công, chống callback trùng và cập nhật nhất quán. Trình duyệt chuyển hướng thành công không đủ căn cứ cộng xu.
+- Admin cộng xu thủ công phải có số lượng, lý do, người thực hiện, lịch sử giao dịch và cập nhật nhất quán trong transaction; đây không phải thanh toán cổng.
+- Mở khóa VIP cần kiểm tra chương/quyền/số dư, trừ xu và cấp quyền nhất quán. Giá tại thời điểm mua và lịch sử giao dịch cần được bảo toàn theo thiết kế được nhóm trưởng duyệt.
+- Bình luận nằm trên trang chi tiết truyện, không gắn với chương. Người đọc xóa bình luận của mình; Admin xem, ẩn hoặc xóa vi phạm.
+- Admin có thống kê hệ thống. Chỉ số, công thức, kỳ lọc, nguồn dữ liệu và hiển thị cụ thể chưa được định nghĩa trong văn bản trung tâm; không tự suy diễn.
 
-- **Route:** Định tuyến yêu cầu.
-- **Controller:** Tiếp nhận yêu cầu, xử lý nghiệp vụ, tương tác Model và trả kết quả.
-- **Model:** Đại diện dữ liệu và tương tác Database thông qua Eloquent ORM.
-- **Blade View:** Hiển thị giao diện.
-- **Middleware:** Kiểm soát yêu cầu và quyền truy cập.
-- **MySQL:** Lưu trữ dữ liệu hệ thống.
+## 7. Thứ tự ưu tiên chức năng
 
-Frontend không truy cập trực tiếp MySQL. Khi tích hợp dữ liệu thật, Backend cung cấp dữ liệu thông qua cơ chế truyền dữ liệu của Laravel. Không mặc định toàn bộ website phải sử dụng REST API.
+Nguyên tắc triển khai đã được nhóm trưởng xác nhận: **chức năng chính trước, chức năng phụ sau**. Để biến nguyên tắc thành thứ tự công việc, ưu tiên nền tảng cốt lõi trước:
 
-## 5. Phạm vi sản phẩm
+1. Tài khoản và quyền truy cập cơ bản; tra cứu truyện, chi tiết truyện và đọc chương.
+2. Quản trị nội dung truyện/chương và thể loại.
+3. Luồng xu và VIP: gói xu, đơn nạp/thanh toán, lịch sử giao dịch, cộng xu thủ công, mở khóa chương.
+4. Sau khi luồng chính ổn định: thư viện/theo dõi, lịch sử đọc, thông báo, tùy chỉnh giao diện đọc, bình luận và thống kê Admin.
 
-### 5.1. Nhóm Người đọc – phạm vi Frontend đợt 1
+Đây là thứ tự ưu tiên chức năng, không thay đổi quyền quyết định của Backend-Database về nghiệp vụ, schema hay API. Frontend áp dụng thứ tự này cho giao diện Khách, Người đọc và Admin.
 
-Frontend đợt 1 chỉ triển khai nhóm Người đọc, gồm 6 nhóm trang:
+## 8. Quy tắc cho AI và cập nhật
 
-1. Trang chủ.
-2. Danh sách truyện.
-3. Chi tiết truyện.
-4. Đọc chương.
-5. Đăng nhập và đăng ký.
-6. Trang cá nhân và tủ sách.
-
-Giao diện sử dụng Dark Theme, thiết kế Desktop trước và hỗ trợ Responsive Mobile.
-
-Trong đợt này, website hiển thị dữ liệu giả lập, có thể điều hướng giữa các trang mẫu nhưng chưa kết nối Backend hoặc Database và chưa xử lý nghiệp vụ thực tế.
-
-Không triển khai giao diện Quản trị viên, Tác giả hoặc các nhóm người dùng khác trong phạm vi Frontend đợt 1.
-
-### 5.2. Phạm vi Backend - Database
-
-Backend - Database phụ trách thiết kế và quản lý Database, Migration, Model, quan hệ Eloquent, Route, Controller, nghiệp vụ, validation, authentication, authorization và cơ chế cung cấp dữ liệu cho View.
-
-Thông tin chi tiết về cấu trúc Database và tiến độ Backend được quy định trong `BACKEND_DATABASE.md`.
-
-## 6. Ranh giới trách nhiệm và quyền quyết định
-
-### 6.1. Backend - Database
-
-Backend - Database chịu trách nhiệm và có quyền quyết định cuối cùng đối với:
-
-- Kiến trúc Backend.
-- Cấu trúc Database, bảng, trường và khóa.
-- Migration, Model và quan hệ Eloquent.
-- Trạng thái và quy tắc nghiệp vụ.
-- Quy tắc phân quyền.
-- Route, Controller và cách Backend cung cấp dữ liệu.
-- Hợp đồng giao tiếp giữa Frontend và Backend.
-
-### 6.2. Frontend
-
-Frontend chịu trách nhiệm:
-
-- Xây dựng giao diện Laravel Blade.
-- HTML, CSS, Bootstrap 5 và JavaScript thuần.
-- Responsive và thành phần giao diện dùng chung.
-- Hiển thị dữ liệu giả lập trong giai đoạn giao diện tĩnh.
-- Sau khi được thống nhất, hiển thị dữ liệu do Backend cung cấp.
-
-Frontend có thể đề xuất thay đổi nhưng không tự ý thay đổi cấu trúc dữ liệu, nghiệp vụ hoặc kiến trúc Backend.
-
-### 6.3. Nguyên tắc phối hợp
-
-- Frontend và Backend cùng làm việc trong một dự án Laravel.
-- Frontend không truy vấn MySQL trực tiếp.
-- Frontend không tự sửa Model, Migration hoặc Database.
-- Frontend không tự đặt tên trường dữ liệu chính thức.
-- Frontend không tự xây dựng API hoặc tự quyết định quyền truy cập.
-- Khi cần dữ liệu thật, Frontend phải chờ Backend cung cấp cấu trúc dữ liệu và cách truyền dữ liệu.
-- Khi phát hiện xung đột hoặc cần thay đổi quyết định kỹ thuật, phải báo nhóm trưởng Backend - Database để xem xét và quyết định.
-
-## 7. Trạng thái triển khai đã được ghi nhận
-
-| Hạng mục | Trạng thái theo tài liệu nguồn |
-|---|---|
-| Kiến trúc Laravel Full-stack MVC | Đã chốt |
-| Công nghệ chính | Đã chốt |
-| Thiết kế 13 bảng Database | Đã thực hiện |
-| Migration | Đã hoàn thành |
-| Database | Đã chạy migrate:fresh thành công sau khi chỉnh sửa |
-| 12 Model | Đã tạo |
-| Quan hệ Eloquent | Đang triển khai |
-| Controller | Chưa hoàn thành |
-| Route | Chưa chốt đầy đủ |
-| Nghiệp vụ | Chưa hoàn thành |
-| REST API contract | Chưa chốt |
-| Phạm vi Frontend giao diện tĩnh đợt 1 | Đã chốt |
-
-Trạng thái trên phản ánh thời điểm của tài liệu Backend - Database được cung cấp. Khi tiến độ thực tế thay đổi, phải cập nhật `CURRENT_STATUS.md` và tài liệu nguồn liên quan.
-
-## 8. Quy tắc triển khai Frontend đợt 1
-
-Thứ tự triển khai bắt buộc:
-
-1. Xây dựng layout chung Dark Theme.
-2. Hoàn thiện Header và Footer.
-3. Thiết kế trang chủ.
-4. Chạy website Laravel và gửi nhóm trưởng duyệt.
-5. Chỉ sau khi trang chủ được duyệt mới triển khai các trang còn lại.
-6. Hoàn thiện Responsive.
-7. Kiểm tra và bàn giao website giao diện tĩnh.
-
-Không triển khai đồng loạt tất cả các trang ngay từ đầu. Frontend được phép triển khai độc lập, không cần chờ Backend hoàn thành quan hệ 12 Model.
-
-## 9. Quy tắc về dữ liệu và API
-
-Trong giai đoạn Frontend giao diện tĩnh:
-
-- Được phép dùng dữ liệu giả lập.
-- Dữ liệu giả lập phải được quản lý tách biệt để thuận tiện thay thế bằng dữ liệu thật.
-- Không truy vấn MySQL.
-- Không sửa Database.
-- Không tạo Model mới để phục vụ dữ liệu giả lập.
-- Không gọi API hoặc tự tạo endpoint thật.
-- Không tự quyết định trạng thái nghiệp vụ chính thức.
-
-**API REST chưa có hợp đồng chính thức.** Khi tích hợp, nhóm sẽ thống nhất chức năng nào dùng Route web và Blade, chức năng nào thực sự cần API, cùng các quy ước request/response, validation, status code và xác thực nếu có.
-
-Không tự suy diễn endpoint, JSON schema hoặc response format thành quy định chính thức.
-
-## 10. Quy tắc dành cho AI
-
-Mọi AI tham gia dự án phải tuân thủ các nguyên tắc sau:
-
-1. Đọc `README.md` trong thư mục `docs/` trước khi thực hiện công việc liên quan đến AoiBara.
-2. Đọc tài liệu chuyên trách phù hợp với nhiệm vụ:
-   - Frontend: `FRONTEND_SPEC.md`.
-   - Backend và Database: `BACKEND_DATABASE.md`.
-   - Tổng quan và nguyên tắc phối hợp: `PROJECT_MASTER.md`.
-3. Không tự suy diễn nội dung đang ở trạng thái chưa chốt thành quyết định chính thức.
-4. Không tự ý thay đổi kiến trúc, Database, Model, Migration, nghiệp vụ hoặc quy ước giao tiếp.
-5. Không tự tạo API contract khi nhóm chưa thống nhất.
-6. Phân biệt dữ liệu giả lập với dữ liệu thật.
-7. Khi tài liệu không cung cấp đủ thông tin, phải nêu rõ phần còn thiếu và hỏi người phụ trách; không tự bịa thông tin.
-8. Khi phát hiện mâu thuẫn giữa tài liệu, mã nguồn, Migration hoặc yêu cầu mới, phải chỉ rõ mâu thuẫn và chờ xác nhận của người có thẩm quyền.
-9. Khi có quyết định mới được phê duyệt, cập nhật tài liệu nguồn liên quan và nhật ký quyết định.
-10. Không đưa mật khẩu, token, thông tin kết nối thật, dữ liệu cá nhân hoặc bí mật vào tài liệu hay repository công khai.
-
-## 11. Hệ thống tài liệu
-
-| Tài liệu | Vai trò |
-|---|---|
-| `README.md` | Hướng dẫn AI đọc và sử dụng bộ tài liệu |
-| `PROJECT_MASTER.md` | Tổng quan dự án và nguyên tắc điều phối |
-| `FRONTEND_SPEC.md` | Chỉ thị triển khai Frontend đợt 1 |
-| `BACKEND_DATABASE.md` | Nguồn kiến trúc Backend và Database |
-| `DECISION_LOG.md` | Nhật ký các quyết định được phê duyệt |
-| `CURRENT_STATUS.md` | Trạng thái và tiến độ hiện tại |
-
-`API_CONTRACT.md` chưa được tạo vì hợp đồng API REST chưa được thống nhất. Chỉ bổ sung khi có quyết định chính thức.
-
-## 12. Nguyên tắc cập nhật tài liệu
-
-- Không sửa nội dung quyết định đã chốt chỉ để làm cho tài liệu có vẻ nhất quán.
-- Mọi thay đổi kỹ thuật phải có xác nhận từ người có thẩm quyền.
-- Cập nhật tài liệu chuyên trách trước, sau đó cập nhật `PROJECT_MASTER.md` nếu thay đổi ảnh hưởng đến tổng quan.
-- Ghi quyết định mới vào `DECISION_LOG.md`.
-- Cập nhật tiến độ thực tế trong `CURRENT_STATUS.md`.
-- Các AI phải sử dụng phiên bản tài liệu mới nhất trong repository; không giả định các cuộc trò chuyện tự động đồng bộ với nhau.
-
----
-
-**Nguyên tắc cốt lõi:** Tài liệu nguồn và quyết định đã được phê duyệt là căn cứ làm việc. AI có nhiệm vụ hỗ trợ triển khai đúng phạm vi, phát hiện mâu thuẫn và đề xuất giải pháp; AI không có quyền tự thay đổi quyết định kiến trúc, dữ liệu hoặc nghiệp vụ của dự án.
+Đọc README, bản bàn giao trung tâm và tài liệu chuyên trách trước khi làm. Phân biệt quyết định, trạng thái cũ, giả định và câu hỏi mở. Không tự thêm vai trò, bảng, field, API, nghiệp vụ hoặc quyết định thay trưởng Backend-Database. Khi phát hiện mâu thuẫn, nêu hai nguồn và ghi vào Decision Log/Current Status; chỉ thay đổi sau xác nhận có thẩm quyền. Không sửa code, Database hoặc migrations khi nhiệm vụ chỉ yêu cầu tài liệu.
