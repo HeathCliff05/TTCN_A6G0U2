@@ -1,145 +1,55 @@
 # AOIBARA – CURRENT STATUS
 
-**Mục đích:** Theo dõi trạng thái triển khai thực tế của AoiBara tại thời điểm cập nhật tài liệu.  
-**Nguyên tắc:** Chỉ ghi trạng thái có căn cứ. Không tự đánh dấu hoàn thành nếu chưa có xác nhận hoặc bằng chứng.
+**Ngày đối chiếu tài liệu:** 30/11/2026  
+**Nguồn nghiệp vụ:** Văn bản bàn giao trung tâm v1.0 và quyết định bổ sung 30/11/2026.  
+**Giới hạn:** Gói ZIP chỉ có tài liệu; không có repository ứng dụng để xác minh trạng thái code, migrations, models hoặc giao diện.
 
----
-
-## 1. Quy ước trạng thái
-
-| Trạng thái | Ý nghĩa |
-|---|---|
-| `DONE` | Đã hoàn thành và có xác nhận |
-| `IN_PROGRESS` | Đang triển khai |
-| `NOT_STARTED` | Đã xác nhận chưa bắt đầu |
-| `PENDING` | Đang chờ quyết định, đầu vào hoặc phê duyệt |
-| `UNKNOWN` | Chưa có đủ thông tin để xác định |
-
-Không dùng `UNKNOWN` thay cho `NOT_STARTED`. Nếu tài liệu nguồn không nói rõ tiến độ, phải ghi `UNKNOWN`.
-
-## 2. Tổng quan trạng thái
+## 1. Trạng thái xác nhận được
 
 | Hạng mục | Trạng thái | Ghi chú |
 |---|---|---|
-| Kiến trúc Laravel Full-stack MVC | `DONE` | Đã chốt |
-| Công nghệ nền tảng | `DONE` | Đã chốt trong tài liệu nguồn |
-| Thiết kế 13 bảng Database | `DONE` | Đã thực hiện |
-| Migration | `DONE` | Đã hoàn thành |
-| Database | `DONE` | Đã chạy `migrate:fresh` thành công sau khi chỉnh sửa |
-| 12 Model | `DONE` | Đã tạo |
-| Quan hệ Eloquent | `IN_PROGRESS` | Đang triển khai theo tài liệu Backend - Database |
-| Controller | `IN_PROGRESS` | Tài liệu nguồn ghi chưa triển khai đầy đủ |
-| Route | `PENDING` | Chưa chốt hợp đồng hoàn chỉnh |
-| Nghiệp vụ Backend | `IN_PROGRESS` | Chưa triển khai đầy đủ |
-| REST API contract | `PENDING` | Chưa có hợp đồng chính thức |
-| Phạm vi Frontend đợt 1 | `DONE` | Đã chốt phạm vi triển khai |
-| Triển khai giao diện Frontend | `UNKNOWN` | Chưa có xác nhận tiến độ code giao diện trong các tài liệu nguồn hiện có |
-| Bộ tài liệu đồng bộ AI | `IN_PROGRESS` | Đang tạo và đưa các tài liệu vào repository |
+| Laravel Full-stack MVC, Blade, MySQL | `APPROVED` | Quyết định kiến trúc; chi tiết phiên bản cũ cần so với repository khi có quyền truy cập |
+| Vai trò | `APPROVED` | Khách, Người đọc, một cấp Quản trị viên; Cổng thanh toán ngoài hệ thống |
+| Author/Tác giả, Super Admin | `OUT_OF_SCOPE` | Không thuộc hệ thống theo bản bàn giao |
+| Quản trị nội dung | `APPROVED` | Admin quản lý trực tiếp, không có quy trình duyệt truyện |
+| Frontend giao việc | `APPROVED` | Toàn bộ giao diện Khách, Người đọc và Admin; hỗ trợ ngoài giao diện khi thật sự cần và có phối hợp |
+| Hợp đồng trước tích hợp | `REQUIRED_PENDING` | Phải thống nhất trước khi kết nối; nội dung/chọn web hay API chưa chốt |
+| Phân tích và thiết kế Database | `REDESIGN_FROM_SCRATCH` | Nhóm trưởng xác nhận bỏ Database cũ và làm lại từ đầu |
+| Schema/migrations/models cũ | `DISCARDED_AS_BASELINE` | Không dùng thiết kế cũ 13 bảng/12 models làm nền cho Database mới |
+| Code Frontend / Backend | `UNKNOWN` | Không có mã nguồn trong ZIP |
+| Thống kê Admin | `APPROVED_SCOPE_DETAILS_PENDING` | Có nghiệp vụ xem thống kê; chỉ số/công thức chưa định nghĩa |
 
-## 3. Backend - Database
+## 2. Các việc cần nhóm trưởng xác nhận
 
-| Công việc | Trạng thái | Ghi chú |
-|---|---|---|
-| Kiến trúc Laravel Full-stack MVC | `DONE` | Đã chốt |
-| Công nghệ Backend và Database | `DONE` | Laravel 13.11, PHP 8.3.36 x64, MySQL, Eloquent |
-| Thiết kế Database 13 bảng | `DONE` | Đã thực hiện |
-| Migration | `DONE` | Đã hoàn thành |
-| Chạy Database | `DONE` | Đã chạy migrate:fresh thành công sau khi chỉnh sửa |
-| Tạo 12 Model | `DONE` | Đã tạo đủ |
-| Quan hệ Eloquent | `IN_PROGRESS` | Đang triển khai |
-| Kiểm tra Model và quan hệ | `UNKNOWN` | Chưa có xác nhận hoàn tất |
-| Nghiệp vụ cốt lõi | `IN_PROGRESS` | Chưa hoàn thành |
-| Controller | `IN_PROGRESS` | Chưa triển khai đầy đủ |
-| Route | `PENDING` | Chưa chốt đầy đủ |
-| Hợp đồng giao tiếp Frontend - Backend | `PENDING` | Chưa thống nhất |
-| Tích hợp giao diện với dữ liệu thật | `PENDING` | Chờ giao diện và hợp đồng giao tiếp được thống nhất |
+1. **Tích hợp:** Trên từng luồng, dùng web routes/Blade hay API? Cần chốt request, validation, auth, response, lỗi và các bảo đảm xử lý xu/thanh toán.
+2. **Thống kê:** Admin cần chỉ số, bộ lọc và công thức nào?
+3. **Chi tiết trạng thái:** Xác nhận giá trị role/status và trạng thái đơn nạp dự kiến trước khi triển khai schema/API.
 
-### Các lưu ý Backend
+## 3. Quy tắc nghiệp vụ đang áp dụng
 
-- Database có 13 bảng chính.
-- Có 12 Model; không bắt buộc tạo Model riêng cho bảng pivot `story_genre` nếu sử dụng `belongsToMany`.
-- Tên trường lượt xem chính thức trong tài liệu là `chapters.views_count`, không phải `view_count`.
-- Các giá trị chuỗi chính thức của `users.role`, trạng thái và loại giao dịch chưa được chốt đầy đủ.
-- Không tự tạo endpoint hoặc REST API contract khi chưa được thống nhất.
+- Tài khoản khóa giữ nguyên dữ liệu, xu, giao dịch, thư viện và quyền VIP; Admin không xóa cứng tài khoản theo nghiệp vụ thông thường.
+- Truyện/chương ẩn hoặc ngừng phát hành không mở khóa mới; quyền VIP đã mở khóa vẫn được giữ.
+- Nạp xu theo gói cố định; xác minh giao dịch ở máy chủ; chống cộng trùng; chỉ cộng khi thanh toán hợp lệ; không dựa vào redirect trình duyệt.
+- Cộng xu thủ công có lý do, người thao tác, lịch sử giao dịch và transaction nhất quán.
+- Bình luận thuộc trang chi tiết truyện, không thuộc chương. Người đọc xóa bình luận của mình; Admin xem/ẩn/xóa vi phạm.
+- Không có nghiệp vụ đăng ký tác giả, gửi truyện hoặc duyệt nội dung.
 
-Nguồn: `BACKEND_DATABASE.md`, các phần II, III, VI, VII và VIII.
+## 4. Tiến độ triển khai
 
-## 4. Frontend
+Thiết kế Database mới chưa bắt đầu trong tài liệu cung cấp; quyết định đã chốt là làm lại từ đầu. Trạng thái code, migration hoặc database vật lý vẫn chưa được kiểm tra vì ZIP chỉ có tài liệu. Tài liệu cũ về 13 bảng/12 models đã bị loại khỏi vai trò nền tảng thiết kế.
 
-| Công việc | Trạng thái | Ghi chú |
-|---|---|---|
-| Phạm vi Reader Frontend đợt 1 | `DONE` | Đã chốt 6 nhóm trang |
-| Công nghệ Frontend | `DONE` | Blade, Bootstrap 5, CSS3, Vanilla JavaScript, Bootstrap Icons, Vite |
-| Quy chuẩn Dark Theme | `DONE` | Đã có bảng màu nền tảng |
-| Quy chuẩn Desktop-first và Responsive Mobile | `DONE` | Đã chốt |
-| Quy định dữ liệu giả lập | `DONE` | Đã chốt |
-| Layout chung | `UNKNOWN` | Chưa có xác nhận tiến độ triển khai |
-| Header và Footer | `UNKNOWN` | Chưa có xác nhận tiến độ triển khai |
-| Trang chủ | `UNKNOWN` | Chưa có xác nhận tiến độ triển khai hoặc duyệt |
-| Các trang Reader còn lại | `PENDING` | Chỉ triển khai sau khi trang chủ được nhóm trưởng duyệt |
-| Kiểm thử Responsive | `PENDING` | Thuộc giai đoạn kiểm tra sau triển khai |
-| Nghiệm thu Frontend đợt 1 | `PENDING` | Chưa có xác nhận nghiệm thu |
+## 5. Bộ tài liệu đã đồng bộ
 
-### Thứ tự triển khai Frontend đã chốt
-
-1. Xây dựng layout chung Dark Theme.
-2. Hoàn thiện Header và Footer.
-3. Thiết kế trang chủ.
-4. Chạy website Laravel và gửi nhóm trưởng duyệt.
-5. Chỉ sau khi trang chủ được duyệt mới triển khai các trang còn lại.
-6. Hoàn thiện Responsive.
-7. Kiểm tra và bàn giao.
-
-Nguồn: `FRONTEND_SPEC.md`, phần 10, 11 và 12.
-
-## 5. Tài liệu đồng bộ AI
-
-| Tài liệu | Trạng thái | Ghi chú |
-|---|---|---|
-| `README.md` | `DONE` | Đã tạo |
-| `PROJECT_MASTER.md` | `DONE` | Đã tạo |
-| `FRONTEND_SPEC.md` | `DONE` | Đã soạn theo chỉ thị Frontend đợt 1 |
-| `BACKEND_DATABASE.md` | `DONE` | Đã định dạng lại từ tài liệu nguồn |
-| `DECISION_LOG.md` | `DONE` | Đã tổng hợp quyết định và nội dung chưa chốt |
-| `CURRENT_STATUS.md` | `DONE` | File trạng thái hiện tại |
-| `API_CONTRACT.md` | `PENDING` | Chưa tạo vì API contract chưa được thống nhất |
-
-`DONE` ở mục tài liệu chỉ có nghĩa là file đã được tạo trong quá trình chuẩn bị tài liệu; không khẳng định các file đã được commit hoặc push lên GitHub.
-
-## 6. Việc tiếp theo
-
-### Backend - Database
-
-1. Hoàn thành quan hệ Eloquent.
-2. Kiểm tra Model và quan hệ.
-3. Xây dựng nghiệp vụ cốt lõi.
-4. Xây dựng Controller.
-5. Hoàn thiện và thống nhất Route.
-6. Thống nhất hợp đồng giao tiếp với Frontend.
-7. Kết nối giao diện với dữ liệu thật.
-8. Kiểm thử toàn hệ thống.
-
-### Frontend
-
-1. Xây dựng layout chung Dark Theme.
-2. Hoàn thiện Header và Footer.
-3. Làm trang chủ.
-4. Chạy trên Laravel và gửi nhóm trưởng duyệt.
-5. Sau khi được duyệt, triển khai các trang Reader còn lại.
-6. Hoàn thiện Responsive, kiểm tra và bàn giao.
-
-### Đồng bộ tài liệu
-
-1. Đưa các file tài liệu vào `AoiBara/docs/`.
-2. Kiểm tra tên file và liên kết trong README.
-3. Kiểm tra không có thông tin bí mật trước khi commit.
-4. Commit và push lên repository.
-5. Cập nhật file này khi có thay đổi tiến độ được xác nhận.
-
-## 7. Lịch sử cập nhật
-
-| Phiên bản | Nội dung |
+| File | Trạng thái |
 |---|---|
-| 1.0 | Tạo trạng thái ban đầu dựa trên `BACKEND_DATABASE.md`, `FRONTEND_SPEC.md` và tiến độ tạo bộ tài liệu đồng bộ AI |
+| `AOIBARA_CENTRAL_HANDOVER_v1.0_2026-11-30.md` | Bản nguồn được cung cấp, chép nguyên văn vào docs |
+| `DECISION_UPDATE_2026-11-30.md` | Quyết định mới: ưu tiên chức năng, làm lại Database và mở rộng Frontend toàn bộ giao diện |
+| `README.md` | Đã cập nhật đường dẫn ưu tiên và nguyên tắc |
+| `PROJECT_MASTER.md` | Đã cập nhật tác nhân, nghiệp vụ, ưu tiên chức năng và quyết định làm lại Database |
+| `FRONTEND_SPEC.md` | Đã cập nhật phạm vi toàn bộ giao diện Khách, Người đọc và Admin; ưu tiên chức năng chính trước |
+| `BACKEND_DATABASE.md` | Đã ghi Database cũ bị bỏ làm nền tảng, phải thiết kế lại từ đầu |
+| `DECISION_LOG.md` | Đã ghi quyết định mới về Database, thứ tự chức năng và toàn bộ phạm vi giao diện Frontend |
+| `CURRENT_STATUS.md` | Đã phản ánh quyết định Database mới và các nội dung còn cần chốt |
+| `AGENTS.md` của repository AoiBara | Không có trong ZIP; chưa thể cập nhật |
 
-**Lưu ý:** Đây là ảnh chụp trạng thái tại thời điểm cập nhật, không phải dữ liệu tiến độ tự động. Khi có xác nhận mới từ nhóm, cần cập nhật trạng thái tương ứng và ghi lại thay đổi.
+Không có repository ứng dụng trong thư mục làm việc này; chỉ có hướng dẫn Project ChatGPT và thư mục `sources/` đồng bộ, được giữ nguyên. Vì vậy chưa cập nhật `AGENTS.md` của repository và không tuyên bố các tài liệu đã được đưa vào repository.
