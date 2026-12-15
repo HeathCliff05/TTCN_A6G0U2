@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\GenreController;
+use App\Http\Controllers\Admin\StoryController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -37,7 +38,13 @@ Route::middleware(['auth', 'role:admin'])
     ->name('admin.')
     ->group(function () {
 
+        // UC-15: Quản lý thể loại
         Route::resource('genres', GenreController::class)
             ->except('show');
+
+        // UC-13: Quản lý truyện
+        // Không xóa truyện, sử dụng trạng thái ẩn
+        Route::resource('stories', StoryController::class)
+            ->except(['show', 'destroy']);
 
     });
