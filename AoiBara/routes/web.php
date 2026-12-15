@@ -1,15 +1,27 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
+
 use App\Http\Controllers\Admin\GenreController;
-use App\Http\Controllers\Admin\StoryController;
+use App\Http\Controllers\Admin\StoryController as AdminStoryController;
 use App\Http\Controllers\Admin\ChapterController;
+
+use App\Http\Controllers\StoryController;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+// UC-01, UC-02: Tra cứu, tìm kiếm và lọc truyện
+Route::get('/stories', [StoryController::class, 'index'])
+    ->name('stories.index');
+
+// UC-01: Xem chi tiết truyện
+Route::get('/stories/{story}', [StoryController::class, 'show'])
+    ->name('stories.show');
 
 Route::middleware('guest')->group(function () {
 
@@ -45,7 +57,7 @@ Route::middleware(['auth', 'role:admin'])
 
         // UC-13: Quản lý truyện
         // Không xóa truyện, sử dụng trạng thái ẩn
-        Route::resource('stories', StoryController::class)
+        Route::resource('stories', AdminStoryController::class)
             ->except(['show', 'destroy']);
 
         // UC-14: Quản lý chương theo từng truyện
