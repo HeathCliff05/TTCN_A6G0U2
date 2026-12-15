@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ $story->title }} - AoiBara</title>
+
+    {{-- CSS tạm thời phục vụ kiểm thử Backend --}}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #121212;
+            color: #eeeeee;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 24px;
+        }
+
+        a {
+            color: #8da9ff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #ffffff;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #8da9ff;
+        }
+
+        .navigation {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .logout-button {
+            border: none;
+            background: none;
+            color: #ff8080;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .story-detail {
+            display: flex;
+            gap: 32px;
+            padding: 25px;
+            margin-top: 25px;
+            background-color: #202020;
+            border-radius: 12px;
+        }
+
+        .story-cover {
+            width: 240px;
+            height: 340px;
+            max-width: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .story-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .story-info h1 {
+            margin-top: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .story-info p {
+            color: #cccccc;
+            line-height: 1.7;
+        }
+
+        .genre-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .genre-tag {
+            background-color: #30384f;
+            color: #bbccff;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .ongoing {
+            color: #70b7ff;
+        }
+
+        .completed {
+            color: #59d995;
+        }
+
+        .paused {
+            color: #ffbb55;
+        }
+
+        .discontinued {
+            color: #ff7474;
+        }
+
+        .hidden-status {
+            color: #ff8080;
+            font-weight: bold;
+        }
+
+        .section {
+            margin-top: 25px;
+            padding: 25px;
+            background-color: #202020;
+            border-radius: 12px;
+        }
+
+        .section h2 {
+            margin-top: 0;
+        }
+
+        .description {
+            color: #dddddd;
+            line-height: 1.8;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        .chapter-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 16px 0;
+            border-bottom: 1px solid #393939;
+        }
+
+        .chapter-title {
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .chapter-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 14px;
+            color: #aaaaaa;
+        }
+
+        .vip {
+            color: #ffbb55;
+            font-weight: bold;
+        }
+
+        .free {
+            color: #59d995;
+        }
+
+        .notice {
+            padding: 15px;
+            margin-bottom: 15px;
+            background-color: #29334b;
+            border-radius: 8px;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #aaaaaa;
+            padding: 30px;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 14px;
+            }
+
+            .story-detail {
+                flex-direction: column;
+                align-items: center;
+                padding: 16px;
+            }
+
+            .story-cover {
+                width: 180px;
+                height: 250px;
+            }
+
+            .story-info {
+                width: 100%;
+            }
+
+            .story-info h1 {
+                font-size: 24px;
+            }
+
+            .section {
+                padding: 16px;
+            }
+
+            .chapter-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    {{-- Thanh điều hướng --}}
+    <header class="header">
+
+        <a href="{{ route('stories.index') }}" class="logo">
+            AoiBara
+        </a>
+
+        <nav class="navigation">
+
+            @guest
+                <a href="{{ route('login') }}">
+                    Đăng nhập
+                </a>
+
+                <a href="{{ route('register') }}">
+                    Đăng ký
+                </a>
+            @endguest
+
+            @auth
+                <span>
+                    Xin chào, {{ auth()->user()->name }}
+                </span>
+
+                @if ($isAdmin)
+                    <a href="{{ route('admin.stories.chapters.index', $story) }}">
+                        Quản lý chương
+                    </a>
+                @endif
+
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+
+                    <button type="submit" class="logout-button">
+                        Đăng xuất
+                    </button>
+                </form>
+            @endauth
+
+        </nav>
+    </header>
+
+    {{-- Quay lại danh sách truyện --}}
+    <a href="{{ route('stories.index') }}">
+        ← Danh sách truyện
+    </a>
+
+    {{-- Thông tin chi tiết truyện --}}
+    <section class="story-detail">
+
+        {{-- Ảnh bìa --}}
+        <div>
+            <img
+                class="story-cover"
+                src="{{ str_starts_with($story->cover_image, 'demo/')
+                    ? asset($story->cover_image)
+                    : asset('storage/' . $story->cover_image) }}"
+                alt="{{ $story->title }}">
+        </div>
+
+        <div class="story-info">
+
+            {{-- Tên truyện --}}
+            <h1>{{ $story->title }}</h1>
+
+            {{-- Trạng thái ẩn chỉ hiển thị cho Admin --}}
+            @if ($isAdmin && $story->visibility_status === 'hidden')
+                <div class="hidden-status">
+                    Truyện đang bị ẩn
+                </div>
+            @endif
+
+            {{-- Tên tác giả --}}
+            <p>
+                <strong>Tác giả:</strong>
+                {{ $story->author_name ?? 'Chưa cập nhật' }}
+            </p>
+
+            {{-- Danh sách thể loại --}}
+            <p><strong>Thể loại:</strong></p>
+
+            <div class="genre-list">
+
+                @forelse ($story->genres as $genre)
+                    <span class="genre-tag">
+                        {{ $genre->name }}
+                    </span>
+                @empty
+                    <span>Chưa cập nhật</span>
+                @endforelse
+
+            </div>
+
+            {{-- Tình trạng phát hành --}}
+            <p>
+                <strong>Tình trạng:</strong>
+
+                @switch($story->publication_status)
+                    @case('ongoing')
+                        <span class="ongoing">
+                            Đang phát hành
+                        </span>
+                        @break
+
+                    @case('completed')
+                        <span class="completed">
+                            Hoàn thành
+                        </span>
+                        @break
+
+                    @case('paused')
+                        <span class="paused">
+                            Tạm ngừng
+                        </span>
+                        @break
+
+                    @case('discontinued')
+                        <span class="discontinued">
+                            Ngừng phát hành
+                        </span>
+                        @break
+
+                    @default
+                        Chưa xác định
+                @endswitch
+            </p>
+
+            {{-- Tổng số chương đã đăng --}}
+            <p>
+                <strong>Số chương:</strong>
+                {{ $chapters->count() }}
+            </p>
+
+            {{-- Tổng lượt xem của các chương đã đăng --}}
+            <p>
+                <strong>Tổng lượt xem:</strong>
+                {{ number_format($chapters->sum('views_count')) }}
+            </p>
+
+            {{-- Ngày tạo truyện --}}
+            <p>
+                <strong>Ngày đăng:</strong>
+                {{ $story->created_at?->format('d/m/Y') }}
+            </p>
+
+            {{-- UC-05: Bổ sung nút đọc truyện sau --}}
+
+            {{-- UC-09: Bổ sung nút đọc tiếp sau --}}
+
+        </div>
+
+    </section>
+
+    {{-- Mô tả truyện --}}
+    <section class="section">
+
+        <h2>Giới thiệu truyện</h2>
+
+        <div class="description">{{ $story->description }}</div>
+
+    </section>
+
+    {{-- Danh sách chương --}}
+    <section class="section">
+
+        <h2>
+            Danh sách chương ({{ $chapters->count() }})
+        </h2>
+
+        {{-- Thông báo dành cho khách --}}
+        @guest
+            <div class="notice">
+                Vui lòng
+                <a href="{{ route('login') }}">đăng nhập</a>
+                để đọc truyện.
+            </div>
+        @endguest
+
+        @forelse ($chapters as $chapter)
+
+            <div class="chapter-item">
+
+                {{-- Số chương và tiêu đề --}}
+                <div class="chapter-title">
+
+                    {{-- UC-05: Bổ sung liên kết đọc chương sau --}}
+
+                    Chương {{ $chapter->chapter_number }}:
+                    {{ $chapter->title }}
+
+                </div>
+
+                <div class="chapter-info">
+
+                    {{-- Loại chương và giá xu --}}
+                    @if ($chapter->is_vip)
+                        <span class="vip">
+                            VIP - {{ $chapter->coin_price }} xu
+                        </span>
+                    @else
+                        <span class="free">
+                            Miễn phí
+                        </span>
+                    @endif
+
+                    {{-- Lượt xem chương --}}
+                    <span>
+                        {{ number_format($chapter->views_count) }}
+                        lượt xem
+                    </span>
+
+                    {{-- Ngày tạo chương --}}
+                    <span>
+                        {{ $chapter->created_at?->format('d/m/Y') }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        @empty
+
+            <div class="empty-message">
+                Truyện hiện chưa có chương nào được đăng.
+            </div>
+
+        @endforelse
+
+    </section>
+
+</div>
+
+</body>
+</html>
