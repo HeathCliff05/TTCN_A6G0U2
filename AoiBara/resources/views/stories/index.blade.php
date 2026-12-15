@@ -211,6 +211,92 @@
                 font-size: 16px;
             }
         }
+        /* Bộ lọc tìm kiếm truyện */
+.filter-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    background-color: #202020;
+    padding: 24px;
+    border: 1px solid #303030;
+    border-radius: 12px;
+    margin: 24px 0;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-group label {
+    font-size: 14px;
+    color: #cccccc;
+}
+
+.filter-group input,
+.filter-group select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 7px;
+    border: 1px solid #444444;
+    background-color: #151515;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    outline: none;
+    border-color: #8da9ff;
+}
+
+.filter-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 12px;
+}
+
+.search-button {
+    background-color: #526ed3;
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.search-button:hover {
+    background-color: #6683ec;
+}
+
+.reset-button {
+    background-color: #383838;
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 7px;
+}
+
+.reset-button:hover {
+    background-color: #484848;
+}
+
+.filter-error {
+    color: #ff8080;
+}
+
+@media (max-width: 800px) {
+    .filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .filter-form {
+        grid-template-columns: 1fr;
+    }
+}
     </style>
 </head>
 
@@ -286,9 +372,189 @@
         </p>
     @endif
 
-    {{-- UC-02: Bổ sung form tìm kiếm và bộ lọc tại đây --}}
+{{-- UC-02: Tìm kiếm và lọc truyện --}}
+    <form method="GET"
+        action="{{ route('stories.index') }}"
+        class="filter-form">
 
-    {{-- Danh sách truyện --}}
+        {{-- Tìm kiếm tên truyện hoặc tác giả --}}
+        <div class="filter-group search-group">
+
+            <label for="keyword">Tìm kiếm</label>
+
+            <input type="text"
+                id="keyword"
+                name="keyword"
+                placeholder="Nhập tên truyện hoặc tác giả..."
+                maxlength="255"
+                value="{{ old('keyword', request('keyword')) }}">
+
+            @error('keyword')
+                <small class="filter-error">{{ $message }}</small>
+            @enderror
+        </div>
+
+        {{-- Lọc thể loại --}}
+        <div class="filter-group">
+
+            <label for="genre">Thể loại</label>
+
+            <select name="genre" id="genre">
+
+                <option value="">Tất cả thể loại</option>
+
+                @foreach ($genres as $genre)
+
+                    <option value="{{ $genre->id }}"
+                        @selected(old('genre', request('genre')) == $genre->id)>
+
+                        {{ $genre->name }}
+
+                    </option>
+
+                @endforeach
+
+            </select>
+
+            @error('genre')
+                <small class="filter-error">{{ $message }}</small>
+            @enderror
+        </div>
+
+        {{-- Lọc tình trạng phát hành --}}
+        <div class="filter-group">
+
+            <label for="publication_status">
+                Tình trạng phát hành
+            </label>
+
+            <select name="publication_status" id="publication_status">
+
+                <option value="">Tất cả trạng thái</option>
+
+                <option value="ongoing"
+                    @selected(request('publication_status') === 'ongoing')>
+                    Đang phát hành
+                </option>
+
+                <option value="completed"
+                    @selected(request('publication_status') === 'completed')>
+                    Hoàn thành
+                </option>
+
+                <option value="paused"
+                    @selected(request('publication_status') === 'paused')>
+                    Tạm ngừng
+                </option>
+
+                <option value="discontinued"
+                    @selected(request('publication_status') === 'discontinued')>
+                    Ngừng phát hành
+                </option>
+
+            </select>
+
+            @error('publication_status')
+                <small class="filter-error">{{ $message }}</small>
+            @enderror
+        </div>
+
+        {{-- Lọc thời gian phát hành --}}
+        <div class="filter-group">
+
+            <label for="release_time">
+                Thời gian đăng truyện
+            </label>
+
+            <select name="release_time" id="release_time">
+
+                <option value="">Tất cả thời gian</option>
+
+                <option value="today"
+                    @selected(request('release_time') === 'today')>
+                    Hôm nay
+                </option>
+
+                <option value="7days"
+                    @selected(request('release_time') === '7days')>
+                    7 ngày gần nhất
+                </option>
+
+                <option value="30days"
+                    @selected(request('release_time') === '30days')>
+                    30 ngày gần nhất
+                </option>
+
+                <option value="1year"
+                    @selected(request('release_time') === '1year')>
+                    1 năm gần nhất
+                </option>
+
+            </select>
+
+            @error('release_time')
+                <small class="filter-error">{{ $message }}</small>
+            @enderror
+        </div>
+
+        {{-- Số chương tối thiểu --}}
+        <div class="filter-group">
+
+            <label for="min_chapters">
+                Số chương tối thiểu
+            </label>
+
+            <input type="number"
+                id="min_chapters"
+                name="min_chapters" inputmode="numeric" aria-describedby="chapter-range-note"
+                min="0"
+                step="1"
+                placeholder="Từ"
+                value="{{ old('min_chapters', request('min_chapters')) }}">
+
+            @error('min_chapters')
+                <small class="filter-error">{{ $message }}</small>
+            @enderror
+        </div>
+
+        {{-- Số chương tối đa --}}
+        <div class="filter-group">
+
+            <label for="max_chapters">
+                Số chương tối đa
+            </label>
+
+            <input type="number"
+                id="max_chapters"
+                name="max_chapters" inputmode="numeric" aria-describedby="chapter-range-note"
+                min="0"
+                step="1"
+                placeholder="Đến"
+                value="{{ old('max_chapters', request('max_chapters')) }}">
+
+            @error('max_chapters')
+                <small class="filter-error">{{ $message }}</small>
+            @enderror
+        </div>
+
+        <small id="chapter-range-note" role="status" style="grid-column: 1 / -1; color: #bbccff;"></small>
+        {{-- Nút thao tác --}}
+        <div class="filter-actions">
+
+            <button type="submit" class="search-button">
+                Tìm kiếm
+            </button>
+
+            <a href="{{ route('stories.index') }}"
+            class="reset-button">
+                Đặt lại
+            </a>
+
+        </div>
+
+    </form>
+
+{{-- Danh sách truyện --}}
     <div class="story-grid">
 
         @forelse ($stories as $story)
@@ -431,5 +697,49 @@
 
 </div>
 
+    <script>
+        // Giữ mốc vừa nhập và điều chỉnh mốc còn lại nếu hai mốc vượt nhau.
+        const minChapters = document.getElementById('min_chapters');
+        const maxChapters = document.getElementById('max_chapters');
+        const rangeNote = document.getElementById('chapter-range-note');
+
+        function linkChapterBounds(input, other, isMinimum) {
+            // Nhớ mốc đối diện khi gõ nhiều chữ số, ví dụ từ 10 đến 20.
+            let original = null;
+            input.addEventListener('blur', () => original = null);
+            other.addEventListener('input', () => original = null);
+
+            input.addEventListener('input', () => {
+                if (original === null) original = other.value;
+                const value = input.valueAsNumber;
+                if (Number.isSafeInteger(value) && value >= 0) {
+                    if (input.value !== String(value)) input.value = String(value);
+                }
+
+                const crossed = original !== '' && input.value !== '' &&
+                    input.validity.valid && (isMinimum ? value > Number(original) : value < Number(original));
+
+                other.value = crossed ? input.value : original;
+                rangeNote.textContent = crossed
+                    ? 'Đã điều chỉnh ' + (isMinimum ? 'mức tối đa' : 'mức tối thiểu') + ' thành ' + input.value + ' chương.'
+                    : '';
+            });
+        }
+
+        linkChapterBounds(minChapters, maxChapters, true);
+        linkChapterBounds(maxChapters, minChapters, false);
+
+        // Kiểm tra cả khi trình duyệt tự điền hoặc khôi phục bộ lọc.
+        function checkRange() {
+            if (minChapters.valueAsNumber > maxChapters.valueAsNumber) {
+                maxChapters.value = minChapters.value;
+                rangeNote.textContent = 'Đã tăng mức tối đa cho khớp với mức tối thiểu.';
+            }
+        }
+
+        checkRange();
+        window.addEventListener('pageshow', checkRange);
+        minChapters.form.addEventListener('submit', checkRange);
+    </script>
 </body>
 </html>
