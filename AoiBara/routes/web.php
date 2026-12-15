@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\GenreController;
 use App\Http\Controllers\Admin\StoryController;
+use App\Http\Controllers\Admin\ChapterController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -46,5 +47,10 @@ Route::middleware(['auth', 'role:admin'])
         // Không xóa truyện, sử dụng trạng thái ẩn
         Route::resource('stories', StoryController::class)
             ->except(['show', 'destroy']);
+
+        // UC-14: Quản lý chương theo từng truyện
+        Route::resource('stories.chapters', ChapterController::class)
+            ->except(['show', 'destroy'])
+            ->scoped();
 
     });

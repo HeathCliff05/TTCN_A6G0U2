@@ -122,6 +122,12 @@
                         <a href="{{ route('admin.stories.edit', $story) }}">
                             Sửa
                         </a>
+                         |
+
+{{-- Quản lý chương của truyện hiện tại --}}
+                        <a href="{{ route('admin.stories.chapters.index', $story) }}">
+                            Quản lý chương
+                        </a>
                     </td>
                 </tr>
             @empty
