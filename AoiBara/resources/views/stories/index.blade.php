@@ -330,6 +330,15 @@
                     Xin chào, {{ auth()->user()->name }}
                 </span>
 
+            {{-- UC-09: Lịch sử đọc dành riêng cho Người đọc --}}
+                @if (auth()->user()->role === 'reader')
+
+                    <a href="{{ route('reading-history.index') }}">
+                        Lịch sử đọc
+                    </a>
+
+                @endif
+
                 {{-- Chỉ hiển thị chức năng quản trị cho Admin --}}
                 @if ($isAdmin)
                     <a href="{{ route('admin.stories.index') }}">

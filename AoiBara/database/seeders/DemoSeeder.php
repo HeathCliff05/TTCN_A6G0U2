@@ -41,7 +41,7 @@ class DemoSeeder extends Seeder
         ];
     }
 
-    // Khi chạy lại, chỉ cập nhật truyện mẫu còn giữ nguyên trạng thái seed cũ.
+    // Khi chạy lại, chỉ thay mô tả mẫu trùng nội dung chương đầu.
     private function updateDemoStories(array $books): void
     {
         $admin = User::where('email', 'admin@example.com')->where('role', 'admin')->first();
@@ -55,20 +55,17 @@ class DemoSeeder extends Seeder
         $updated = DB::transaction(function () use ($admin, $books): int {
             $count = 0;
 
-            foreach ($books as $index => $book) {
+            foreach ($books as $book) {
                 $story = $admin->createdStories()
                     ->where('title', $book['title'])
                     ->where('cover_image', $book['cover'])
                     ->where('author_name', $book['author'])
-                    ->where('description', $book['chapters'][0]['content'])
-                    ->where('visibility_status', 'visible')
-                    ->where('publication_status', 'completed')
-                    ->whereColumn('created_at', 'updated_at')
                     ->lockForUpdate()
                     ->first();
 
-                if ($story && $story->fill($this->storyStatus($index))->isDirty()) {
-                    $story->save();
+                // So sánh chính xác để không ghi đè phần giới thiệu đã chỉnh sửa.
+                if ($story && $story->description === $book['chapters'][0]['content']) {
+                    $story->update(['description' => $book['description']]);
                     $count++;
                 }
             }
@@ -76,7 +73,7 @@ class DemoSeeder extends Seeder
             return $count;
         });
 
-        $this->command?->info("Đã cập nhật trạng thái $updated truyện mẫu.");
+        $this->command?->info("Đã cập nhật mô tả $updated truyện mẫu.");
     }
 
     public function run(): void
@@ -113,7 +110,7 @@ class DemoSeeder extends Seeder
                 $story = $admin->createdStories()->create([
                     'title' => $book['title'],
                     'author_name' => $book['author'],
-                    'description' => $book['chapters'][0]['content'],
+                    'description' => $book['description'],
                     'cover_image' => $book['cover'],
                     ...$this->storyStatus($index),
                 ]);

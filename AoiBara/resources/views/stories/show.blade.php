@@ -227,6 +227,52 @@
                 align-items: flex-start;
             }
         }
+        /* Nút đọc truyện */
+.read-button {
+    display: inline-block;
+    background-color: #526ed3;
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 12px;
+    transition: background-color 0.2s;
+}
+
+.read-button:hover {
+    background-color: #6683ec;
+    color: #ffffff;
+}
+
+/* Liên kết đọc từng chương */
+.chapter-link {
+    color: #eeeeee;
+    font-size: 16px;
+    transition: color 0.2s;
+}
+
+.chapter-link:hover {
+    color: #8da9ff;
+}
+/* Nút đọc tiếp */
+.continue-button {
+    display: inline-block;
+    background-color: #21865c;
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 12px;
+    margin-left: 8px;
+    transition: background-color 0.2s;
+}
+
+.continue-button:hover {
+    background-color: #2da574;
+    color: #ffffff;
+}
     </style>
 </head>
 
@@ -234,7 +280,20 @@
 
 <div class="container">
 
-    {{-- Thanh điều hướng --}}
+{{-- Thông báo khi chưa có quyền đọc chương VIP --}}
+    @if (session('error'))
+        <div style="
+            background-color: #502525;
+            color: #ffaaaa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        ">
+            {{ session('error') }}
+        </div>
+    @endif
+
+{{-- Thanh điều hướng --}}
     <header class="header">
 
         <a href="{{ route('stories.index') }}" class="logo">
@@ -379,9 +438,36 @@
                 {{ $story->created_at?->format('d/m/Y') }}
             </p>
 
-            {{-- UC-05: Bổ sung nút đọc truyện sau --}}
+{{-- UC-05: Đọc từ chương đầu tiên đã đăng --}}
+            @if ($chapters->isNotEmpty())
 
-            {{-- UC-09: Bổ sung nút đọc tiếp sau --}}
+                <a href="{{ route('reading.show', [$story, $chapters->first()]) }}"
+                class="read-button">
+
+                    Đọc từ đầu
+
+                </a>
+
+            @else
+
+                <p class="empty-message">
+                    Truyện chưa có chương để đọc.
+                </p>
+
+            @endif
+
+        {{-- UC-09: Đọc tiếp chương gần nhất đã lưu --}}
+            @if ($lastReadChapter)
+
+                <a href="{{ route('reading.show', [$story, $lastReadChapter]) }}"
+                class="continue-button">
+
+                    Đọc tiếp chương {{ $lastReadChapter->chapter_number }}
+
+                </a>
+
+            @endif
+
 
         </div>
 
@@ -419,10 +505,14 @@
                 {{-- Số chương và tiêu đề --}}
                 <div class="chapter-title">
 
-                    {{-- UC-05: Bổ sung liên kết đọc chương sau --}}
+                    {{-- UC-05: Chuyển đến trang đọc chương --}}
+                <a href="{{ route('reading.show', [$story, $chapter]) }}"
+                class="chapter-link">
 
                     Chương {{ $chapter->chapter_number }}:
                     {{ $chapter->title }}
+
+                </a>
 
                 </div>
 
