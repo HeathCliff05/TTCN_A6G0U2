@@ -3,6 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Story;
+use App\Models\User;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\URL;
 use App\Models\Chapter;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
@@ -31,37 +36,9 @@ class ReadingController extends Controller
         // Chỉ chấp nhận hai vai trò của hệ thống
         abort_unless(in_array($user->role, ['reader', 'admin'], true), 403);
 
-        // Kiểm tra quyền truy cập của Người đọc
-        if (!$isAdmin) {
-
-            // Không cho phép đọc truyện bị ẩn
-            if ($story->visibility_status !== 'visible') {
-                abort(404);
-            }
-
-            // Không cho phép đọc chương chưa được đăng
-            if ($chapter->status !== 'published') {
-                abort(404);
-            }
-
-            // Kiểm tra quyền truy cập chương VIP
-            if ($chapter->is_vip) {
-
-                // Kiểm tra tài khoản đã mở khóa chương hay chưa
-                $hasUnlocked = $chapter->chapterUnlocks()
-                    ->where('user_id', $user->id)
-                    ->exists();
-
-                // Chưa mở khóa thì quay về trang chi tiết truyện
-                if (!$hasUnlocked) {
-                    return redirect()
-                        ->route('stories.show', $story)
-                        ->with(
-                            'error',
-                            'Bạn chưa mở khóa chương VIP này.'
-                        );
-                }
-            }
+        if (! $isAdmin && ! $this->canReadChapter($story, $chapter, $user)) {
+            return redirect()->route('stories.show', $story)
+                ->with('error', 'Bạn chưa mở khóa chương VIP này.');
         }
 
         // Khởi tạo truy vấn danh sách chương thuộc truyện
@@ -95,10 +72,18 @@ class ReadingController extends Controller
                 'status',
             ]);
 
-        // Bổ sung xử lý lượt xem sau
+        $viewUrl = null;
 
-// UC-09: Chỉ lưu lịch sử đọc cho Người đọc
+        // UC-09: Chỉ lưu lịch sử đọc cho Người đọc
         if ($user->role === 'reader') {
+
+            // Chữ ký ràng buộc lần mở trang với đúng tài khoản và chương.
+            $viewUrl = URL::temporarySignedRoute('reading.view', now()->addHour(), [
+                'story' => $story,
+                'chapter' => $chapter,
+                'reader' => $user->id,
+                'opened' => now()->getTimestampMs(),
+            ], absolute: false);
 
             // Tạo mới hoặc cập nhật chương gần nhất đã đọc
             $user->readingHistories()->updateOrCreate(
@@ -118,7 +103,38 @@ class ReadingController extends Controller
             'chapters',
             'previousChapter',
             'nextChapter',
+            'viewUrl',
             'isAdmin'
         ));
+    }
+
+    // Dùng chung cho lúc mở trang và lúc gửi lượt xem.
+    private function canReadChapter(Story $story, Chapter $chapter, User $user): bool
+    {
+        abort_unless($story->visibility_status === 'visible' && $chapter->status === 'published', 404);
+
+        return ! $chapter->is_vip || $chapter->chapterUnlocks()->where('user_id', $user->id)->exists();
+    }
+
+    public function recordView(Request $request, Story $story, Chapter $chapter): Response
+    {
+        $user = $request->user();
+        abort_unless((string) $user->id === $request->query('reader'), 403);
+        abort_unless($this->canReadChapter($story, $chapter, $user), 403);
+
+        // Chỉ dùng thời điểm do máy chủ ký khi người đọc mở trang.
+        $elapsed = now()->getTimestampMs() - (int) $request->query('opened');
+        abort_if($elapsed < 10_000, 425);
+
+        // Cache database và bộ đếm dùng chung giao dịch MySQL.
+        DB::transaction(function () use ($user, $chapter) {
+            $key = "chapter-view:{$user->id}:{$chapter->id}";
+
+            if (Cache::add($key, true, 3600)) {
+                Chapter::withoutTimestamps(fn () => $chapter->increment('views_count'));
+            }
+        }, 3);
+
+        return response()->noContent();
     }
 }

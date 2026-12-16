@@ -36,6 +36,12 @@ Route::middleware('auth')->group(function () {
         ->scopeBindings()
         ->name('reading.show');
 
+    // Chỉ Người đọc có liên kết hợp lệ mới được ghi lượt xem.
+    Route::post('/stories/{story}/chapters/{chapter}/view', [ReadingController::class, 'recordView'])
+        ->middleware(['role:reader', 'signed:relative'])
+        ->scopeBindings()
+        ->name('reading.view');
+
     // UC-09: Xem lịch sử đọc cá nhân
     Route::get('/reading-history', [ReadingHistoryController::class, 'index'])
         ->middleware('role:reader')

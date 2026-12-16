@@ -224,5 +224,56 @@
 
 </main>
 
+@if ($viewUrl)
+    {{-- Chỉ cộng thời gian khi trang đọc đang hiển thị. --}}
+    <script>
+        (() => {
+            const url = @json($viewUrl);
+            let remaining = 10000;
+            let started = 0;
+            let timer = null;
+            let sent = false;
+
+            function pause() {
+                if (timer === null) return;
+                clearTimeout(timer);
+                timer = null;
+                remaining = Math.max(0, remaining - (performance.now() - started));
+            }
+
+            function resume() {
+                if (sent || timer !== null || document.hidden) return;
+                started = performance.now();
+                timer = setTimeout(async () => {
+                    pause();
+                    if (document.hidden || remaining > 0) return resume();
+                    sent = true;
+                    try {
+                        const result = await fetch(url, {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRF-TOKEN': @json(csrf_token()),
+                                'Accept': 'application/json'
+                            },
+                            keepalive: true
+                        });
+                        if (result.status === 425) {
+                            sent = false;
+                            remaining = 500;
+                            resume();
+                        }
+                    } catch {
+                        // Không làm gián đoạn việc đọc nếu mất kết nối.
+                    }
+                }, Math.ceil(remaining));
+            }
+
+            document.addEventListener('visibilitychange', () => document.hidden ? pause() : resume());
+            window.addEventListener('pagehide', pause);
+            window.addEventListener('pageshow', resume);
+            resume();
+        })();
+    </script>
+@endif
 </body>
 </html>
