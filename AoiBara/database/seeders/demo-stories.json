@@ -1,6 +1,7 @@
 [
   {
     "title": "Ga cuối mùa mưa",
+    "description": "Chuyến tàu lạ đưa Mi trở lại những ký ức về bà ngoại và một mái nhà tưởng đã xa mãi.",
     "author": "Minh An",
     "genres": [
       "Kỳ ảo",
@@ -32,6 +33,7 @@
   },
   {
     "title": "Thành phố trong chai",
+    "description": "Nam phải tìm ra mối liên hệ giữa thành phố thu nhỏ và những ngọn đèn đã tắt trên biển.",
     "author": "Hải Đăng",
     "genres": [
       "Phiêu lưu",
@@ -63,6 +65,7 @@
   },
   {
     "title": "Bức thư thứ bảy",
+    "description": "Một bí mật của lớp học nằm sau những phong thư không lời và chiếc tủ sách thất lạc.",
     "author": "Hạ Lam",
     "genres": [
       "Trinh thám",
@@ -94,6 +97,7 @@
   },
   {
     "title": "Quán trà trên mây",
+    "description": "Ở quán trà cao nhất vùng, Bảo học cách chiều lòng cả những vị khách đến từ bầu trời.",
     "author": "Mộc Nhiên",
     "genres": [
       "Kỳ ảo",
@@ -125,6 +129,7 @@
   },
   {
     "title": "Tín hiệu từ Sao Mai",
+    "description": "Vy tìm dấu vết của cha trong một bản nhạc vọng về từ khoảng không.",
     "author": "Viễn Du",
     "genres": [
       "Khoa học viễn tưởng",
@@ -156,6 +161,7 @@
   },
   {
     "title": "Mùa hạ ở sân sau",
+    "description": "Giữa sân trường vắng, Khoa chăm từng chậu cây và gom can đảm để nói điều còn ngập ngừng.",
     "author": "An Chi",
     "genres": [
       "Học đường",
@@ -187,6 +193,7 @@
   },
   {
     "title": "Đồng hồ không kim",
+    "description": "Tiếng chuông trong tiệm đồng hồ là manh mối duy nhất về vụ mất tích của người thợ.",
     "author": "Nhật Quang",
     "genres": [
       "Bí ẩn",
@@ -218,6 +225,7 @@
   },
   {
     "title": "Kiếm khách bên sông",
+    "description": "Cuộc tìm thầy đưa một kiếm khách về bến sông, nơi bài học đầu tiên lại chẳng cần đến kiếm.",
     "author": "Vân Sơn",
     "genres": [
       "Kiếm hiệp",
@@ -249,6 +257,7 @@
   },
   {
     "title": "Phố nhỏ đèn xanh",
+    "description": "Ánh đèn bên kia phố và những buổi tập đàn dần trở thành điều Thu mong chờ mỗi tối.",
     "author": "Gió Nam",
     "genres": [
       "Tình cảm",
@@ -280,6 +289,7 @@
   },
   {
     "title": "Đảo của gió",
+    "description": "Để tìm đường rời đảo, Di phải lần theo những luồng gió đi ngược mọi quy luật cô từng biết.",
     "author": "Trường Sa",
     "genres": [
       "Phiêu lưu",
@@ -311,6 +321,7 @@
   },
   {
     "title": "Đêm ở toa số chín",
+    "description": "Một hành khách không rõ tung tích khiến cả đoàn tàu phải đặt câu hỏi về toa cuối cùng.",
     "author": "Tử Yên",
     "genres": [
       "Kinh dị",
@@ -342,6 +353,7 @@
   },
   {
     "title": "Robot nghỉ phép",
+    "description": "Trong kỳ nghỉ đầu tiên, Bảy thử giải bài toán khó nhất đời robot là làm sao để thật sự nghỉ ngơi.",
     "author": "Gia Bảo",
     "genres": [
       "Khoa học viễn tưởng",
@@ -373,6 +385,7 @@
   },
   {
     "title": "Tiếng sáo trên đèo",
+    "description": "Trên con đèo mờ sương, một cô bé theo dấu người thầy qua tiếng nhạc và đôi cánh trắng.",
     "author": "Lam Khê",
     "genres": [
       "Kiếm hiệp",
@@ -404,6 +417,7 @@
   },
   {
     "title": "Căn phòng mười ba",
+    "description": "Một nhiệm vụ trực nhật kỳ lạ đưa nhóm học sinh đi tìm căn phòng không có trên sơ đồ trường.",
     "author": "Thu Phong",
     "genres": [
       "Kinh dị",
@@ -435,6 +449,7 @@
   },
   {
     "title": "Bưu điện ngày mai",
+    "description": "Một lời nhắn từ tương lai khiến Khánh phải cân nhắc lại kế hoạch cho chiều thứ sáu.",
     "author": "Hoài An",
     "genres": [
       "Khoa học viễn tưởng",

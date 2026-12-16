@@ -230,10 +230,31 @@ class StoryController extends Controller
             ->orderBy('chapter_number', 'asc')
             ->get();
 
-        return view('stories.show', compact(
-            'story',
-            'chapters',
-            'isAdmin'
-        ));
+        // UC-09: Mặc định chưa có chương đọc tiếp
+            $lastReadChapter = null;
+
+            // Chỉ lấy lịch sử của Người đọc đang đăng nhập
+            if ($user?->role === 'reader' && $user->status === 'active') {
+
+                // Lấy ID chương gần nhất đã đọc của truyện hiện tại
+                $lastChapterId = $user->readingHistories()
+                    ->where('story_id', $story->id)
+                    ->value('chapter_id');
+
+                // Chỉ cho phép đọc tiếp chương vẫn đang được đăng
+                if ($lastChapterId !== null) {
+                    $lastReadChapter = $chapters->firstWhere(
+                        'id',
+                        $lastChapterId
+                    );
+                }
+            }
+
+            return view('stories.show', compact(
+                'story',
+                'chapters',
+                'isAdmin',
+                'lastReadChapter'
+            ));
     }
 }

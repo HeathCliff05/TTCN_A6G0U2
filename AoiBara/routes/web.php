@@ -10,6 +10,8 @@ use App\Http\Controllers\Admin\StoryController as AdminStoryController;
 use App\Http\Controllers\Admin\ChapterController;
 
 use App\Http\Controllers\StoryController;
+use App\Http\Controllers\ReadingController;
+use App\Http\Controllers\ReadingHistoryController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -22,6 +24,30 @@ Route::get('/stories', [StoryController::class, 'index'])
 // UC-01: Xem chi tiết truyện
 Route::get('/stories/{story}', [StoryController::class, 'show'])
     ->name('stories.show');
+
+// Các chức năng yêu cầu đăng nhập
+Route::middleware('auth')->group(function () {
+
+    // UC-05: Đọc truyện
+    Route::get(
+        '/stories/{story}/chapters/{chapter}',
+        [ReadingController::class, 'show']
+    )
+        ->scopeBindings()
+        ->name('reading.show');
+
+    // Chỉ Người đọc có liên kết hợp lệ mới được ghi lượt xem.
+    Route::post('/stories/{story}/chapters/{chapter}/view', [ReadingController::class, 'recordView'])
+        ->middleware(['role:reader', 'signed:relative'])
+        ->scopeBindings()
+        ->name('reading.view');
+
+    // UC-09: Xem lịch sử đọc cá nhân
+    Route::get('/reading-history', [ReadingHistoryController::class, 'index'])
+        ->middleware('role:reader')
+        ->name('reading-history.index');
+});
+
 
 Route::middleware('guest')->group(function () {
 
