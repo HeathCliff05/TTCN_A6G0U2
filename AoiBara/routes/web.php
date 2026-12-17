@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\GenreController;
 use App\Http\Controllers\Admin\StoryController as AdminStoryController;
 use App\Http\Controllers\Admin\ChapterController;
+use App\Http\Controllers\Admin\CoinPackageController;
 
 use App\Http\Controllers\StoryController;
 use App\Http\Controllers\ReadingController;
@@ -90,5 +91,9 @@ Route::middleware(['auth', 'role:admin'])
         Route::resource('stories.chapters', ChapterController::class)
             ->except(['show', 'destroy'])
             ->scoped();
+
+        // UC-17: Quản lý gói xu
+        Route::resource('coin-packages', CoinPackageController::class)
+            ->except('show');
 
     });
