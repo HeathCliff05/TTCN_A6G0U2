@@ -35,4 +35,19 @@ return [
         ],
     ],
 
+        // Cấu hình cổng thanh toán VNPAY Sandbox
+    'vnpay' => [
+        'tmn_code' => env('VNPAY_TMN_CODE'),
+
+        'hash_secret' => env('VNPAY_HASH_SECRET'),
+
+        'url' => env('VNPAY_URL'),
+
+        'version' => env('VNPAY_VERSION', '2.1.0'),
+
+        'return_url' => env('VNPAY_RETURN_URL'),
+
+        'ipn_url' => env('VNPAY_IPN_URL'),
+    ],
+
 ];
