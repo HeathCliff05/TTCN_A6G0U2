@@ -101,13 +101,20 @@
     {{-- Lịch sử giao dịch --}}
     <h2>Lịch sử giao dịch</h2>
 
+    <p>
+        Tổng số giao dịch:
+        <strong>{{ $transactions->total() }}</strong>
+    </p>
+
     <table border="1" cellpadding="10">
+
         <thead>
             <tr>
+                <th>STT</th>
                 <th>Mã giao dịch</th>
                 <th>Loại giao dịch</th>
-                <th>Số xu</th>
                 <th>Số dư trước</th>
+                <th>Biến động</th>
                 <th>Số dư sau</th>
                 <th>Nội dung</th>
                 <th>Thời gian</th>
@@ -115,51 +122,149 @@
         </thead>
 
         <tbody>
+
             @forelse ($transactions as $transaction)
+
                 <tr>
-                    <td>{{ $transaction->id }}</td>
 
-                    <td>{{ $transaction->type }}</td>
-
+                    {{-- Số thứ tự --}}
                     <td>
-                        {{ number_format($transaction->amount, 0, ',', '.') }}
+                        {{ $transactions->firstItem() + $loop->index }}
                     </td>
 
+                    {{-- Mã giao dịch --}}
                     <td>
-                        {{ number_format($transaction->balance_before, 0, ',', '.') }}
+                        #{{ $transaction->id }}
                     </td>
 
+                    {{-- Loại giao dịch --}}
                     <td>
-                        {{ number_format($transaction->balance_after, 0, ',', '.') }}
+
+                        @switch($transaction->type)
+
+                            @case('topup')
+                                <span style="color: green;">
+                                    Nạp xu
+                                </span>
+                                @break
+
+                            @case('admin_credit')
+                                <span style="color: blue;">
+                                    Xu được cấp
+                                </span>
+                                @break
+
+                            @case('chapter_unlock')
+                                <span style="color: red;">
+                                    Mở khóa chương VIP
+                                </span>
+                                @break
+
+                            @default
+                                Giao dịch khác
+
+                        @endswitch
+
                     </td>
 
-                    <td>{{ $transaction->description }}</td>
+                    {{-- Số dư trước giao dịch --}}
+                    <td>
+                        {{ number_format(
+                            $transaction->balance_before,
+                            0,
+                            ',',
+                            '.'
+                        ) }}
+                        xu
+                    </td>
 
+                    {{-- Biến động số dư --}}
+                    <td>
+
+                        @if ($transaction->balance_after
+                            > $transaction->balance_before)
+
+                            <strong style="color: green;">
+                                +{{ number_format(
+                                    $transaction->amount,
+                                    0,
+                                    ',',
+                                    '.'
+                                ) }}
+                                xu
+                            </strong>
+
+                        @elseif ($transaction->balance_after
+                            < $transaction->balance_before)
+
+                            <strong style="color: red;">
+                                -{{ number_format(
+                                    $transaction->amount,
+                                    0,
+                                    ',',
+                                    '.'
+                                ) }}
+                                xu
+                            </strong>
+
+                        @else
+
+                            0 xu
+
+                        @endif
+
+                    </td>
+
+                    {{-- Số dư sau giao dịch --}}
+                    <td>
+                        {{ number_format(
+                            $transaction->balance_after,
+                            0,
+                            ',',
+                            '.'
+                        ) }}
+                        xu
+                    </td>
+
+                    {{-- Nội dung giao dịch --}}
+                    <td>
+                        {{ $transaction->description }}
+                    </td>
+
+                    {{-- Thời gian giao dịch --}}
                     <td>
                         {{ $transaction->created_at
                             ->timezone('Asia/Ho_Chi_Minh')
                             ->format('d/m/Y H:i:s') }}
                     </td>
+
                 </tr>
 
             @empty
+
                 <tr>
-                    <td colspan="7">
+                    <td colspan="8">
                         Bạn chưa có giao dịch nào.
                     </td>
                 </tr>
+
             @endforelse
+
         </tbody>
+
     </table>
 
     {{-- Phân trang lịch sử giao dịch --}}
     @if ($transactions->hasPages())
+
         <br>
 
         @if (!$transactions->onFirstPage())
+
             <a href="{{ $transactions->previousPageUrl() }}">
                 ← Trang trước
             </a>
+
         @endif
 
         <span>
@@ -168,10 +273,13 @@
         </span>
 
         @if ($transactions->hasMorePages())
+
             <a href="{{ $transactions->nextPageUrl() }}">
                 Trang sau →
             </a>
+
         @endif
+
     @endif
 
 </body>

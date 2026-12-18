@@ -227,6 +227,27 @@ class StoryController extends Controller
                 'created_at',
             ])
             ->where('status', 'published')
+
+            // UC-06: Kiểm tra quyền sở hữu chương của người đọc
+            ->when(
+                $user?->role === 'reader'
+                && $user->status === 'active',
+
+                function ($query) use ($user) {
+
+                    $query->withExists([
+                        'chapterUnlocks as is_unlocked' =>
+                            function ($unlockQuery) use ($user) {
+
+                                $unlockQuery->where(
+                                    'user_id',
+                                    $user->id
+                                );
+                            },
+                    ]);
+                }
+            )
+
             ->orderBy('chapter_number', 'asc')
             ->get();
 

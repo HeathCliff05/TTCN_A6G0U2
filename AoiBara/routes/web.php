@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\CoinTransactionController;
 use App\Http\Controllers\StoryController;
 use App\Http\Controllers\ReadingController;
 use App\Http\Controllers\ReadingHistoryController;
+use App\Http\Controllers\ChapterUnlockController;
 
 use App\Http\Controllers\WalletController;
 use App\Http\Controllers\PaymentOrderController;
@@ -49,6 +50,24 @@ Route::middleware('auth')->group(function () {
         ->middleware(['role:reader', 'signed:relative'])
         ->scopeBindings()
         ->name('reading.view');
+
+    // UC-06: Xử lý mở khóa chương VIP
+    Route::post(
+        '/stories/{story}/chapters/{chapter}/unlock',
+        [ChapterUnlockController::class, 'store']
+    )
+        ->middleware(['role:reader', 'signed:relative'])
+        ->scopeBindings()
+        ->name('chapter-unlocks.store');
+
+        // UC-06: Hiển thị xác nhận mở khóa chương VIP
+    Route::get(
+        '/stories/{story}/chapters/{chapter}/unlock',
+        [ChapterUnlockController::class, 'create']
+    )
+        ->middleware('role:reader')
+        ->scopeBindings()
+        ->name('chapter-unlocks.create');
 
     // UC-09: Xem lịch sử đọc cá nhân
     Route::get('/reading-history', [ReadingHistoryController::class, 'index'])
