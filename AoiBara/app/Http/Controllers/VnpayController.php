@@ -66,8 +66,16 @@ class VnpayController extends Controller
                 $number = $data['vnp_TransactionNo'] ?? '';
                 $success = $code === '00' && $state === '00';
 
-                if ($order->status !== 'pending') {
-                    // Kết quả mới mâu thuẫn với đơn đã xử lý cần được đối soát.
+
+                // Cho phép IPN thành công đến muộn đối với đơn đã hết hạn
+                // Thời điểm thanh toán thực tế sẽ được kiểm tra ở phía dưới
+                $latePayment = $order->status === 'expired'
+                    && $success
+                    && !$order->paid_at
+                    && !$order->verified_at
+                    && !$order->coinTransaction()->exists();
+
+                if ($order->status !== 'pending' && !$latePayment) {
                     if (($order->status === 'paid') !== $success
                         || ($success && $number !== $order->provider_transaction_id)) {
                         logger()->warning('VNPAY conflicting callback', ['order_id' => $order->id]);
@@ -123,11 +131,20 @@ class VnpayController extends Controller
                     'description' => 'Nạp xu qua VNPAY - ' . $order->order_code,
                 ]);
 
+                // Cập nhật đơn nạp sau khi xác minh thành công
                 $order->update([
                     'status' => 'paid',
+
                     'provider_transaction_id' => $number,
-                    'paid_at' => $paid->setTimezone(config('app.timezone')),
+
+                    'paid_at' => $paid->setTimezone(
+                        config('app.timezone')
+                    ),
+
                     'verified_at' => now(),
+
+                    // Xóa lý do hết hạn nếu IPN hợp lệ đến muộn
+                    'failure_reason' => null,
                 ]);
 
                 return $this->reply('00', 'Confirm success');

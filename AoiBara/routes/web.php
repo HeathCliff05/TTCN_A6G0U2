@@ -9,6 +9,8 @@ use App\Http\Controllers\Admin\GenreController;
 use App\Http\Controllers\Admin\StoryController as AdminStoryController;
 use App\Http\Controllers\Admin\ChapterController;
 use App\Http\Controllers\Admin\CoinPackageController;
+use App\Http\Controllers\Admin\PaymentOrderController as AdminPaymentOrderController;
+use App\Http\Controllers\Admin\CoinTransactionController;
 
 use App\Http\Controllers\StoryController;
 use App\Http\Controllers\ReadingController;
@@ -121,6 +123,35 @@ Route::middleware(['auth', 'role:admin'])
         // UC-17: Quản lý gói xu
         Route::resource('coin-packages', CoinPackageController::class)
             ->except('show');
+
+        // UC-18: Quản lý đơn nạp
+        Route::get(
+            '/payment-orders',
+            [AdminPaymentOrderController::class, 'index']
+        )->name('payment-orders.index');
+
+        Route::get(
+            '/payment-orders/{paymentOrder}',
+            [AdminPaymentOrderController::class, 'show']
+        )->name('payment-orders.show');
+
+        // UC-18: Quản lý lịch sử giao dịch xu
+        Route::get(
+            '/coin-transactions',
+            [CoinTransactionController::class, 'index']
+        )->name('coin-transactions.index');
+
+        // UC-18: Hiển thị form cộng xu thủ công
+        Route::get(
+            '/coin-transactions/create',
+            [CoinTransactionController::class, 'create']
+        )->name('coin-transactions.create');
+
+        // UC-18: Xử lý cộng xu thủ công
+        Route::post(
+            '/coin-transactions',
+            [CoinTransactionController::class, 'store']
+        )->name('coin-transactions.store');
 
     });
 
