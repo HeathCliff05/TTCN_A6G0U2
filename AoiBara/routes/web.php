@@ -11,11 +11,14 @@ use App\Http\Controllers\Admin\ChapterController;
 use App\Http\Controllers\Admin\CoinPackageController;
 use App\Http\Controllers\Admin\PaymentOrderController as AdminPaymentOrderController;
 use App\Http\Controllers\Admin\CoinTransactionController;
+use App\Http\Controllers\Admin\UserController;
 
 use App\Http\Controllers\StoryController;
 use App\Http\Controllers\ReadingController;
 use App\Http\Controllers\ReadingHistoryController;
 use App\Http\Controllers\ChapterUnlockController;
+
+use App\Http\Controllers\ProfileController;
 
 use App\Http\Controllers\WalletController;
 use App\Http\Controllers\PaymentOrderController;
@@ -73,6 +76,38 @@ Route::middleware('auth')->group(function () {
     Route::get('/reading-history', [ReadingHistoryController::class, 'index'])
         ->middleware('role:reader')
         ->name('reading-history.index');
+
+
+    // UC-04: Quản lý thông tin cá nhân
+    Route::middleware('role:reader')->group(function () {
+
+        // Hiển thị thông tin cá nhân
+        Route::get('/profile', [ProfileController::class, 'show'])
+            ->name('profile.show');
+
+        // Hiển thị form chỉnh sửa thông tin
+        Route::get('/profile/edit', [ProfileController::class, 'edit'])
+            ->name('profile.edit');
+
+        // Cập nhật thông tin cá nhân
+        Route::put('/profile', [ProfileController::class, 'update'])
+            ->name('profile.update');
+
+        // Hiển thị form đổi mật khẩu
+        Route::get(
+            '/profile/password',
+            [ProfileController::class, 'editPassword']
+        )->name('profile.password.edit');
+
+        // Xử lý đổi mật khẩu
+        Route::put(
+            '/profile/password',
+            [ProfileController::class, 'updatePassword']
+        )->middleware('throttle:5,1')
+            ->name('profile.password.update');
+
+    });
+
 
     // UC-07: Xem ví xu và lịch sử giao dịch
     Route::get('/wallet', [WalletController::class, 'index'])
@@ -171,6 +206,31 @@ Route::middleware(['auth', 'role:admin'])
             '/coin-transactions',
             [CoinTransactionController::class, 'store']
         )->name('coin-transactions.store');
+
+        // UC-16: Quản lý tài khoản người dùng
+        // Hiển thị danh sách tài khoản
+        Route::get(
+            '/users',
+            [UserController::class, 'index']
+        )->name('users.index');
+
+        // Hiển thị chi tiết tài khoản
+        Route::get(
+            '/users/{user}',
+            [UserController::class, 'show']
+        )->name('users.show');
+
+        // Khóa tài khoản
+        Route::patch(
+            '/users/{user}/lock',
+            [UserController::class, 'lock']
+        )->name('users.lock');
+
+        // Mở khóa tài khoản
+        Route::patch(
+            '/users/{user}/unlock',
+            [UserController::class, 'unlock']
+        )->name('users.unlock');
 
     });
 
