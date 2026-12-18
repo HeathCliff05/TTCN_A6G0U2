@@ -8,10 +8,18 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\GenreController;
 use App\Http\Controllers\Admin\StoryController as AdminStoryController;
 use App\Http\Controllers\Admin\ChapterController;
+use App\Http\Controllers\Admin\CoinPackageController;
+use App\Http\Controllers\Admin\PaymentOrderController as AdminPaymentOrderController;
+use App\Http\Controllers\Admin\CoinTransactionController;
 
 use App\Http\Controllers\StoryController;
 use App\Http\Controllers\ReadingController;
 use App\Http\Controllers\ReadingHistoryController;
+use App\Http\Controllers\ChapterUnlockController;
+
+use App\Http\Controllers\WalletController;
+use App\Http\Controllers\PaymentOrderController;
+use App\Http\Controllers\VnpayController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -24,6 +32,7 @@ Route::get('/stories', [StoryController::class, 'index'])
 // UC-01: Xem chi tiết truyện
 Route::get('/stories/{story}', [StoryController::class, 'show'])
     ->name('stories.show');
+
 
 // Các chức năng yêu cầu đăng nhập
 Route::middleware('auth')->group(function () {
@@ -42,10 +51,49 @@ Route::middleware('auth')->group(function () {
         ->scopeBindings()
         ->name('reading.view');
 
+    // UC-06: Xử lý mở khóa chương VIP
+    Route::post(
+        '/stories/{story}/chapters/{chapter}/unlock',
+        [ChapterUnlockController::class, 'store']
+    )
+        ->middleware(['role:reader', 'signed:relative'])
+        ->scopeBindings()
+        ->name('chapter-unlocks.store');
+
+        // UC-06: Hiển thị xác nhận mở khóa chương VIP
+    Route::get(
+        '/stories/{story}/chapters/{chapter}/unlock',
+        [ChapterUnlockController::class, 'create']
+    )
+        ->middleware('role:reader')
+        ->scopeBindings()
+        ->name('chapter-unlocks.create');
+
     // UC-09: Xem lịch sử đọc cá nhân
     Route::get('/reading-history', [ReadingHistoryController::class, 'index'])
         ->middleware('role:reader')
         ->name('reading-history.index');
+
+    // UC-07: Xem ví xu và lịch sử giao dịch
+    Route::get('/wallet', [WalletController::class, 'index'])
+        ->middleware('role:reader')
+        ->name('wallet.index');
+
+    // UC-07: Xác nhận gói xu
+    Route::get(
+        '/wallet/packages/{coinPackage}/confirm',
+        [PaymentOrderController::class, 'create']
+    )
+        ->middleware('role:reader')
+        ->name('payment-orders.create');
+
+    // UC-07: Tạo đơn nạp
+    Route::post(
+        '/wallet/packages/{coinPackage}/orders',
+        [PaymentOrderController::class, 'store']
+    )
+        ->middleware('role:reader')
+        ->name('payment-orders.store');
 });
 
 
@@ -91,4 +139,50 @@ Route::middleware(['auth', 'role:admin'])
             ->except(['show', 'destroy'])
             ->scoped();
 
+        // UC-17: Quản lý gói xu
+        Route::resource('coin-packages', CoinPackageController::class)
+            ->except('show');
+
+        // UC-18: Quản lý đơn nạp
+        Route::get(
+            '/payment-orders',
+            [AdminPaymentOrderController::class, 'index']
+        )->name('payment-orders.index');
+
+        Route::get(
+            '/payment-orders/{paymentOrder}',
+            [AdminPaymentOrderController::class, 'show']
+        )->name('payment-orders.show');
+
+        // UC-18: Quản lý lịch sử giao dịch xu
+        Route::get(
+            '/coin-transactions',
+            [CoinTransactionController::class, 'index']
+        )->name('coin-transactions.index');
+
+        // UC-18: Hiển thị form cộng xu thủ công
+        Route::get(
+            '/coin-transactions/create',
+            [CoinTransactionController::class, 'create']
+        )->name('coin-transactions.create');
+
+        // UC-18: Xử lý cộng xu thủ công
+        Route::post(
+            '/coin-transactions',
+            [CoinTransactionController::class, 'store']
+        )->name('coin-transactions.store');
+
     });
+
+
+    // UC-07: VNPAY chuyển người đọc về website
+    Route::get(
+        '/payment/vnpay/return',
+        [VnpayController::class, 'handleReturn']
+    )->name('vnpay.return');
+
+    // UC-07: VNPAY gửi kết quả thanh toán đến Backend
+    Route::get(
+        '/payment/vnpay/ipn',
+        [VnpayController::class, 'ipn']
+    )->name('vnpay.ipn');

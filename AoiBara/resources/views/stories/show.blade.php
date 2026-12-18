@@ -273,6 +273,19 @@
     background-color: #2da574;
     color: #ffffff;
 }
+
+/* Chương VIP đã mở khóa */
+.unlocked {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background-color: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
     </style>
 </head>
 
@@ -518,15 +531,30 @@
 
                 <div class="chapter-info">
 
-                    {{-- Loại chương và giá xu --}}
-                    @if ($chapter->is_vip)
-                        <span class="vip">
-                            VIP - {{ $chapter->coin_price }} xu
-                        </span>
-                    @else
+                    {{-- UC-06: Hiển thị trạng thái mở khóa chương --}}
+                    @if (!$chapter->is_vip)
+
+                        {{-- Chương miễn phí --}}
                         <span class="free">
                             Miễn phí
                         </span>
+
+                    @elseif ($chapter->is_unlocked ?? false)
+
+                        {{-- Chương VIP người đọc đã mua --}}
+                        <span class="unlocked">
+                            ✓ Đã mở khóa
+                        </span>
+
+                    @else
+
+                        {{-- Chương VIP chưa mở khóa --}}
+                        <span class="vip">
+                            VIP -
+                            {{ number_format($chapter->coin_price, 0, ',', '.') }}
+                            xu
+                        </span>
+
                     @endif
 
                     {{-- Lượt xem chương --}}

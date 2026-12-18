@@ -37,8 +37,8 @@ class ReadingController extends Controller
         abort_unless(in_array($user->role, ['reader', 'admin'], true), 403);
 
         if (! $isAdmin && ! $this->canReadChapter($story, $chapter, $user)) {
-            return redirect()->route('stories.show', $story)
-                ->with('error', 'Bạn chưa mở khóa chương VIP này.');
+            return redirect()
+            ->route('chapter-unlocks.create', [$story, $chapter]);
         }
 
         // Khởi tạo truy vấn danh sách chương thuộc truyện
@@ -108,6 +108,7 @@ class ReadingController extends Controller
         ));
     }
 
+
     // Dùng chung cho lúc mở trang và lúc gửi lượt xem.
     private function canReadChapter(Story $story, Chapter $chapter, User $user): bool
     {
@@ -124,7 +125,7 @@ class ReadingController extends Controller
 
         // Chỉ dùng thời điểm do máy chủ ký khi người đọc mở trang.
         $elapsed = now()->getTimestampMs() - (int) $request->query('opened');
-        abort_if($elapsed < 10_000, 425);
+        abort_if($elapsed < 10000, 425);
 
         // Cache database và bộ đếm dùng chung giao dịch MySQL.
         DB::transaction(function () use ($user, $chapter) {

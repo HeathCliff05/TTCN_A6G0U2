@@ -10,6 +10,7 @@ class DatabaseSeeder extends Seeder
     {
         if (app()->environment('local')) {
             $this->call(DemoSeeder::class);
+            $this->call(CoinPackageSeeder::class);
         }
     }
 }
