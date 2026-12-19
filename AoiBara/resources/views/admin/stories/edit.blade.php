@@ -1,14 +1,8 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chỉnh sửa truyện - AoiBara</title>
-</head>
-<body>
-
-    <h1>Chỉnh sửa truyện</h1>
-
+@extends('layouts.admin', ['title' => 'Chỉnh sửa — AoiBara'])
+@section('content')
+<div class="page-wrap admin-form-page">
+    <h1>Chỉnh sửa</h1>
+    <div class="ui-form">
     <form method="POST"
           action="{{ route('admin.stories.update', $story) }}"
           enctype="multipart/form-data">
@@ -113,7 +107,7 @@
                            value="{{ $genre->id }}"
                            @checked(in_array(
                                $genre->id,
-                               (array) old('genres', $selectedGenres)
+                               (array) (old() ? old('genres', []) : $selectedGenres)
                            ))>
 
                     {{ $genre->name }}
@@ -225,6 +219,7 @@
         </a>
 
     </form>
+    </div>
+</div>
 
-</body>
-</html>
+@endsection

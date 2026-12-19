@@ -1,136 +1,7 @@
-<!DOCTYPE html>
-<html lang="vi">
+@extends('layouts.public', ['title' => 'Đổi mật khẩu — AoiBara'])
+@section('content')
+<div class="page-wrap integrated-view">
 
-<head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Đổi mật khẩu - AoiBara</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #111827;
-            color: #f3f4f6;
-            margin: 0;
-            padding: 30px 15px;
-        }
-
-        .container {
-            max-width: 600px;
-            margin: auto;
-        }
-
-        .card {
-            background: #1f2937;
-            border: 1px solid #374151;
-            border-radius: 12px;
-            padding: 25px;
-        }
-
-        .form-group {
-            margin-bottom: 25px;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .password-group {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        input {
-            width: 100%;
-            min-width: 0;
-            padding: 12px;
-            background: #111827;
-            border: 1px solid #4b5563;
-            border-radius: 6px;
-            color: white;
-            font-size: 15px;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: #60a5fa;
-        }
-
-        .toggle-password {
-            background: #374151;
-            border: none;
-            color: white;
-            border-radius: 6px;
-            padding: 12px;
-            min-width: 65px;
-            cursor: pointer;
-        }
-
-        .toggle-password:hover {
-            background: #4b5563;
-        }
-
-        .hint {
-            color: #9ca3af;
-            font-size: 14px;
-            margin-top: 8px;
-            line-height: 1.5;
-        }
-
-        .validation-error {
-            color: #f87171;
-            font-size: 14px;
-            margin-top: 8px;
-        }
-
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 30px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 18px;
-            border-radius: 6px;
-            background: #2563eb;
-            color: white;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            font-size: 15px;
-        }
-
-        .btn:hover {
-            background: #1d4ed8;
-        }
-
-        .btn-secondary {
-            background: #475569;
-        }
-
-        .btn-secondary:hover {
-            background: #64748b;
-        }
-
-        .required {
-            color: #f87171;
-        }
-    </style>
-</head>
-
-<body>
 
     <div class="container">
 
@@ -313,6 +184,6 @@
             });
     </script>
 
-</body>
 
-</html>
+</div>
+@endsection

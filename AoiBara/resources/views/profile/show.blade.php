@@ -1,263 +1,33 @@
-<!DOCTYPE html>
-<html lang="vi">
-
-<head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Thông tin cá nhân - AoiBara</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #111827;
-            color: #f3f4f6;
-            margin: 0;
-            padding: 30px 15px;
-        }
-
-        .container {
-            max-width: 750px;
-            margin: auto;
-        }
-
-        .card {
-            background: #1f2937;
-            border: 1px solid #374151;
-            border-radius: 12px;
-            padding: 25px;
-        }
-
-        .profile-header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #60a5fa;
-        }
-
-        .default-avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: #2563eb;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: auto;
-            font-size: 48px;
-            font-weight: bold;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            padding: 15px 10px;
-            border-bottom: 1px solid #374151;
-            text-align: left;
-            overflow-wrap: anywhere;
-        }
-
-        th {
-            width: 35%;
-            color: #9ca3af;
-        }
-
-        .active {
-            color: #4ade80;
-        }
-
-        .coin {
-            color: #facc15;
-            font-weight: bold;
-        }
-
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 25px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 10px 16px;
-            border-radius: 6px;
-            background: #2563eb;
-            color: white;
-            text-decoration: none;
-        }
-
-        .btn:hover {
-            background: #1d4ed8;
-        }
-
-        .btn-secondary {
-            background: #475569;
-        }
-
-        .success {
-            background: #14532d;
-            color: #bbf7d0;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 15px;
-        }
-
-        .error {
-            background: #7f1d1d;
-            color: #fecaca;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 15px;
-        }
-    </style>
-</head>
-
-<body>
-
-    <div class="container">
-
-        <h1>Thông tin cá nhân</h1>
-
-        {{-- Thông báo thành công --}}
-        @if (session('success'))
-            <div class="success">
-                {{ session('success') }}
-            </div>
-        @endif
-
-        {{-- Thông báo lỗi --}}
-        @if (session('error'))
-            <div class="error">
-                {{ session('error') }}
-            </div>
-        @endif
-
-        <div class="card">
-
-            {{-- Ảnh đại diện và tên người dùng --}}
-            <div class="profile-header">
-
-                @if ($user->avatar)
-
-                    <img
-                        src="{{ asset('storage/' . $user->avatar) }}"
-                        alt="Ảnh đại diện của {{ $user->name }}"
-                        class="avatar"
-                    >
-
-                @else
-
-                    {{-- Hiển thị chữ cái đầu tiên nếu chưa có ảnh --}}
-                    <div class="default-avatar">
-                        {{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}
-                    </div>
-
-                @endif
-
-                <h2>{{ $user->name }}</h2>
-
-            </div>
-
-            {{-- Thông tin tài khoản --}}
-            <table>
-
-                <tr>
-                    <th>Tên người dùng</th>
-                    <td>{{ $user->name }}</td>
-                </tr>
-
-                <tr>
-                    <th>Email</th>
-                    <td>{{ $user->email }}</td>
-                </tr>
-
-                <tr>
-                    <th>Vai trò</th>
-                    <td>Người đọc</td>
-                </tr>
-
-                <tr>
-                    <th>Trạng thái</th>
-                    <td>
-                        @if ($user->status === 'active')
-                            <span class="active">
-                                Đang hoạt động
-                            </span>
-                        @else
-                            Đã khóa
-                        @endif
-                    </td>
-                </tr>
-
-                <tr>
-                    <th>Số dư xu</th>
-
-                    <td class="coin">
-                        {{ number_format(
-                            $user->coin_balance,
-                            0,
-                            ',',
-                            '.'
-                        ) }} xu
-                    </td>
-                </tr>
-
-                <tr>
-                    <th>Ngày tham gia</th>
-                    <td>
-                        {{ $user->created_at?->format('d/m/Y H:i') ?? 'Chưa cập nhật' }}
-                    </td>
-                </tr>
-
-            </table>
-
-            {{-- Các chức năng liên quan --}}
-            <div class="actions">
-
-                <a href="{{ route('profile.edit') }}"
-                   class="btn">
-                    Chỉnh sửa thông tin
-                </a>
-
-                {{-- Thay đổi mật khẩu --}}
-                <a href="{{ route('profile.password.edit') }}"
-                class="btn">
-                    Đổi mật khẩu
-                </a>
-
-                <a href="{{ route('wallet.index') }}"
-                   class="btn">
-                    Ví xu
-                </a>
-
-                <a href="{{ route('reading-history.index') }}"
-                   class="btn">
-                    Lịch sử đọc
-                </a>
-
-                <a href="{{ route('stories.index') }}"
-                   class="btn btn-secondary">
-                    Danh sách truyện
-                </a>
-
-            </div>
-
+@extends('layouts.public', ['title' => 'Hồ sơ — AoiBara'])
+@section('content')
+<div class="page-wrap profile-read-page">
+    <header class="discovery-heading"><span class="eyebrow">Người đọc</span><h1>Hồ sơ cá nhân</h1></header>
+    <section class="profile-read-card">
+        <div class="profile-read-head">
+            @if($user->avatar)
+                <img class="profile-read-avatar" src="{{ asset('storage/' . $user->avatar) }}" alt="Ảnh đại diện của {{ $user->name }}">
+            @else
+                <span class="profile-read-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span>
+            @endif
+            <div><h2>{{ $user->name }}</h2><p>{{ $user->email }}</p></div>
         </div>
-
-    </div>
-
-</body>
-
-</html>
+        <dl class="profile-read-fields">
+            <dt>Vai trò</dt><dd>Người đọc</dd>
+            <dt>Trạng thái</dt><dd>{{ $user->status === 'active' ? 'Đang hoạt động' : 'Đã khóa' }}</dd>
+            <dt>Số dư xu</dt><dd>{{ number_format($user->coin_balance, 0, ',', '.') }} xu</dd>
+            <dt>Ngày tham gia</dt><dd>{{ $user->created_at?->timezone('Asia/Ho_Chi_Minh')->format('d/m/Y') ?? 'Chưa cập nhật' }}</dd>
+        </dl>
+        <div class="profile-read-actions">
+            <a class="ab-button" href="{{ route('profile.edit') }}">Sửa hồ sơ</a>
+            <a class="ab-button ab-button--quiet" href="{{ route('profile.password.edit') }}">Đổi mật khẩu</a>
+            @if(\Illuminate\Support\Facades\Route::has('wallet.index'))
+                <a class="ab-button" href="{{ route('wallet.index') }}">Ví xu</a>
+            @endif
+            @if(\Illuminate\Support\Facades\Route::has('reading-history.index'))
+                <a class="ab-button ab-button--quiet" href="{{ route('reading-history.index') }}">Lịch sử đọc</a>
+            @endif
+            <a class="ab-button ab-button--quiet" href="{{ route('stories.index') }}">Khám phá truyện</a>
+        </div>
+    </section>
+</div>
+@endsection

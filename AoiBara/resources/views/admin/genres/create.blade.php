@@ -1,13 +1,8 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <title>Thêm thể loại - AoiBara</title>
-</head>
-<body>
-
-    <h1>Thêm thể loại</h1>
-
+@extends('layouts.admin', ['title' => 'Thêm mới — AoiBara'])
+@section('content')
+<div class="page-wrap admin-form-page">
+    <h1>Thêm mới</h1>
+    <div class="ui-form">
     <form method="POST" action="{{ route('admin.genres.store') }}">
         @csrf
 
@@ -58,6 +53,7 @@
             Quay lại
         </a>
     </form>
+    </div>
+</div>
 
-</body>
-</html>
+@endsection
