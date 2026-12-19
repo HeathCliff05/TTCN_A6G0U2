@@ -1,19 +1,8 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thêm chương - AoiBara</title>
-</head>
-<body>
-
-    <h1>Thêm chương mới</h1>
-
-    {{-- Truyện được xác định từ Route --}}
-    <h2>Truyện: {{ $story->title }}</h2>
-
-    <p>Mã truyện: {{ $story->id }}</p>
-
+@extends('layouts.admin', ['title' => 'Thêm mới — AoiBara'])
+@section('content')
+<div class="page-wrap admin-form-page">
+    <h1>Thêm mới</h1>
+    <div class="ui-form">
     <form method="POST"
           action="{{ route('admin.stories.chapters.store', $story) }}">
 
@@ -150,9 +139,10 @@
         </a>
 
     </form>
-
-    {{-- Điều chỉnh ô nhập giá xu theo loại chương --}}
-    <script>
+    </div>
+</div>
+@push('scripts')
+<script>
         const isVip = document.getElementById('is_vip');
         const coinPrice = document.getElementById('coin_price');
 
@@ -173,6 +163,5 @@
 
         updateCoinPrice();
     </script>
-
-</body>
-</html>
+@endpush
+@endsection

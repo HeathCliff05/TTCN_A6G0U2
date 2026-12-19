@@ -1,20 +1,9 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đăng ký - AoiBara</title>
-</head>
-<body>
-
-    <h2>Đăng ký tài khoản</h2>
-
-    @if (session('success'))
-        <p style="color: green;">
-            {{ session('success') }}
-        </p>
-    @endif
-
+@extends('layouts.public', ['title' => 'Đăng ký — AoiBara'])
+@section('content')
+<div class="page-wrap auth-page">
+    <h1>Đăng ký</h1>
+    @if(session('success')) <div class="ui-alert ui-alert--success" role="status">{{ session('success') }}</div> @endif
+    <div class="ui-form">
     <form method="POST" action="{{ route('register.store') }}">
         @csrf
 
@@ -66,8 +55,8 @@
 
         <button type="submit">Đăng ký</button>
     </form>
+    </div>
+    <p class="auth-switch"><a href="{{ route('login') }}">Đăng nhập</a></p>
+</div>
 
-        <a href="{{ route('login') }}">Đăng nhập</a>
-
-</body>
-</html>
+@endsection

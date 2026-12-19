@@ -1,21 +1,8 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chỉnh sửa chương - AoiBara</title>
-</head>
-<body>
-
-    <h1>Chỉnh sửa chương</h1>
-
-    {{-- Thông tin truyện sở hữu chương --}}
-    <h2>Truyện: {{ $story->title }}</h2>
-
-    <p>Mã truyện: {{ $story->id }}</p>
-    <p>Mã chương: {{ $chapter->id }}</p>
-    <p>Lượt xem: {{ $chapter->views_count }}</p>
-
+@extends('layouts.admin', ['title' => 'Chỉnh sửa — AoiBara'])
+@section('content')
+<div class="page-wrap admin-form-page">
+    <h1>Chỉnh sửa</h1>
+    <div class="ui-form">
     <form method="POST"
           action="{{ route('admin.stories.chapters.update', [$story, $chapter]) }}">
 
@@ -151,9 +138,10 @@
         </a>
 
     </form>
-
-    {{-- Điều chỉnh giá xu theo loại chương --}}
-    <script>
+    </div>
+</div>
+@push('scripts')
+<script>
         const isVip = document.getElementById('is_vip');
         const coinPrice = document.getElementById('coin_price');
 
@@ -174,6 +162,5 @@
 
         updateCoinPrice();
     </script>
-
-</body>
-</html>
+@endpush
+@endsection

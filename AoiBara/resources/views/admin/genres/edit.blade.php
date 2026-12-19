@@ -1,13 +1,8 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <title>Chỉnh sửa thể loại - AoiBara</title>
-</head>
-<body>
-
-    <h1>Chỉnh sửa thể loại</h1>
-
+@extends('layouts.admin', ['title' => 'Chỉnh sửa — AoiBara'])
+@section('content')
+<div class="page-wrap admin-form-page">
+    <h1>Chỉnh sửa</h1>
+    <div class="ui-form">
     <form method="POST"
           action="{{ route('admin.genres.update', $genre) }}">
 
@@ -62,6 +57,7 @@
         </a>
 
     </form>
+    </div>
+</div>
 
-</body>
-</html>
+@endsection

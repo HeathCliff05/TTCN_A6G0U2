@@ -1,14 +1,8 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thêm truyện - AoiBara</title>
-</head>
-<body>
-
-    <h1>Thêm truyện mới</h1>
-
+@extends('layouts.admin', ['title' => 'Thêm mới — AoiBara'])
+@section('content')
+<div class="page-wrap admin-form-page">
+    <h1>Thêm mới</h1>
+    <div class="ui-form">
     <form method="POST"
           action="{{ route('admin.stories.store') }}"
           enctype="multipart/form-data">
@@ -172,6 +166,7 @@
         </a>
 
     </form>
+    </div>
+</div>
 
-</body>
-</html>
+@endsection

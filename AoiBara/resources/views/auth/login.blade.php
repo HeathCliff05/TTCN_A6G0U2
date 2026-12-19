@@ -1,13 +1,9 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <title>Đăng nhập - AoiBara</title>
-</head>
-<body>
-
-    <h2>Đăng nhập</h2>
-
+@extends('layouts.public', ['title' => 'Đăng nhập — AoiBara'])
+@section('content')
+<div class="page-wrap auth-page">
+    <h1>Đăng nhập</h1>
+    @if(session('success')) <div class="ui-alert ui-alert--success" role="status">{{ session('success') }}</div> @endif
+    <div class="ui-form">
     <form method="POST" action="{{ route('login.store') }}">
         @csrf
 
@@ -44,11 +40,8 @@
 
         <button type="submit">Đăng nhập</button>
     </form>
+    </div>
+    <p class="auth-switch"><a href="{{ route('register') }}">Đăng ký</a></p>
+</div>
 
-    <p>
-        Chưa có tài khoản?
-        <a href="{{ route('register') }}">Đăng ký</a>
-    </p>
-
-</body>
-</html>
+@endsection

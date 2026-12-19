@@ -1,26 +1,30 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lịch sử giao dịch xu - AoiBara</title>
-</head>
-<body>
+@extends('layouts.admin', ['title' => 'Lịch sử giao dịch xu — AoiBara'])
+@section('content')
+<div class="coin-log legacy-view">
+
 
     <h1>Quản lý lịch sử giao dịch xu</h1>
 
-    <a href="{{ route('admin.payment-orders.index') }}">
+    <nav class="coin-tools">    <a class="admin-action" href="{{ route('admin.payment-orders.index') }}">
         Quản lý đơn nạp
     </a>
 
-    |
 
-    <a href="{{ route('admin.coin-packages.index') }}">
+
+    <a class="admin-action" href="{{ route('admin.coin-packages.index') }}">
         Quản lý gói xu
     </a>
 
-    <hr>
 
+
+    {{-- Cộng xu thủ công --}}
+    <a class="admin-action primary" href="{{ route('admin.coin-transactions.create') }}">
+        + Cộng xu thủ công
+    </a>
+
+
+
+</nav>
     {{-- Thông báo thành công --}}
     @if (session('success'))
         <p style="color: green;">
@@ -35,15 +39,8 @@
         </p>
     @endif
 
-    {{-- Cộng xu thủ công --}}
-    <a href="{{ route('admin.coin-transactions.create') }}">
-        + Cộng xu thủ công
-    </a>
-
-    <hr>
-
     {{-- Tìm kiếm và lọc giao dịch --}}
-    <form method="GET"
+    <form class="coin-filter" method="GET"
           action="{{ route('admin.coin-transactions.index') }}">
 
         <div>
@@ -60,7 +57,7 @@
             >
         </div>
 
-        <br>
+
 
         <div>
             <label for="type">Loại giao dịch</label>
@@ -89,7 +86,7 @@
             </select>
         </div>
 
-        <br>
+
 
         <div>
             <label for="from_date">Từ ngày</label>
@@ -101,6 +98,7 @@
                 value="{{ request('from_date') }}"
             >
 
+        </div><div>
             <label for="to_date">Đến ngày</label>
 
             <input
@@ -111,9 +109,9 @@
             >
         </div>
 
-        <br>
 
-        <button type="submit">
+
+        <div class="coin-tools"><button type="submit">
             Tìm kiếm
         </button>
 
@@ -121,7 +119,7 @@
             Xóa bộ lọc
         </a>
 
-    </form>
+    </div></form>
 
     {{-- Hiển thị lỗi validation --}}
     @if ($errors->any())
@@ -136,7 +134,7 @@
     </p>
 
     {{-- Danh sách giao dịch --}}
-    <table border="1" cellpadding="10">
+    <div class="ui-table-wrap"><table class="ui-table">
 
         <thead>
             <tr>
@@ -168,7 +166,7 @@
                     {{-- Người đọc --}}
                     <td>
                         {{ $transaction->user->name }}
-                        <br>
+                
                         {{ $transaction->user->email }}
                     </td>
 
@@ -258,7 +256,7 @@
 
                             {{ $transaction->chapter->story->title }}
 
-                            <br>
+                    
 
                             Chương
                             {{ $transaction->chapter->chapter_number }}
@@ -297,12 +295,12 @@
 
         </tbody>
 
-    </table>
+    </table></div>
 
     {{-- Phân trang --}}
     @if ($transactions->hasPages())
 
-        <br>
+
 
         @if (!$transactions->onFirstPage())
             <a href="{{ $transactions->previousPageUrl() }}">
@@ -339,5 +337,6 @@
         updateDateLimits();
     </script>
 
-</body>
-</html>
+
+</div>
+@endsection

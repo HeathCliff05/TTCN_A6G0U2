@@ -1,11 +1,7 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cộng xu thủ công - AoiBara</title>
-</head>
-<body>
+@extends('layouts.admin', ['title' => 'Cộng xu thủ công — AoiBara'])
+@section('content')
+<div class="page-wrap legacy-view">
+
 
     <h1>Cộng xu thủ công</h1>
 
@@ -239,5 +235,6 @@
         });
     </script>
 
-</body>
-</html>
+
+</div>
+@endsection
