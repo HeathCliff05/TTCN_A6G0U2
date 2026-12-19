@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+<title>Thành phố trong chai</title>
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#073551"/><stop offset="1" stop-color="#2e988c"/></linearGradient></defs>
+<path fill="url(#g)" d="M0 0h400v600H0z"/>
+<circle cx="200" cy="323" r="124" fill="#ffe2b0"/>
+<path d="M177 244h46v52l25 34v78h-96v-78l25-34z M150 365h100" fill="none" stroke="#073551" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="#073551" d="M0 420Q90 494 214 476T400 401V600H0Z"/>
+<g text-anchor="middle" fill="#fff"><text x="200" y="110" font-family="Georgia,serif" font-size="32" font-weight="bold">Thành phố trong chai</text><text x="200" y="543" font-family="Arial,sans-serif" font-size="20" letter-spacing="2">Hải Đăng</text></g>
+</svg>

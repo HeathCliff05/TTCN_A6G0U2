@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+<title>Mùa hạ ở sân sau</title>
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#77364c"/><stop offset="1" stop-color="#de7e63"/></linearGradient></defs>
+<path fill="url(#g)" d="M0 0h400v600H0z"/>
+<circle cx="200" cy="323" r="124" fill="#fff7b0"/>
+<path d="M125 398q0-86 77-137-5 80-77 137M125 398q35-75 140-57-51 66-140 57" fill="none" stroke="#77364c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="#77364c" d="M0 420Q90 510 214 476T400 401V600H0Z"/>
+<g text-anchor="middle" fill="#fff"><text x="200" y="110" font-family="Georgia,serif" font-size="32" font-weight="bold">Mùa hạ ở sân sau</text><text x="200" y="543" font-family="Arial,sans-serif" font-size="20" letter-spacing="2">An Chi</text></g>
+</svg>
